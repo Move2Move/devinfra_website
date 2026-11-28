@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started — devinfra CLI</title>
+  <meta name="description" content="Step-by-step guide to installing, configuring, planning, and deploying your first application with devinfra CLI.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-container">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-logo">
+          <span>devinfra</span>
+        </a>
+        <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="brand-tag brand-tag-link" title="Visit official move2move website">by move2move ↗</a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Overview</a></li>
+          <li><a href="getting-started.html" class="nav-link active" aria-current="page">Getting Started</a></li>
+          <li><a href="docs.html" class="nav-link">Documentation</a></li>
+          <li><a href="examples.html" class="nav-link">Examples</a></li>
+          <li><a href="downloads.html" class="nav-link">Downloads</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="pip-install-box" data-active="pip">
+          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+            <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install">pip</button>
+            <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install">uv</button>
+          </div>
+          <span style="color: var(--text-muted);">$</span>
+          <span class="pip-command-text">pip install devinfra</span>
+          <button class="pip-copy-btn" title="Copy install command" aria-label="Copy install command">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+        <a href="docs.html" class="btn btn-primary btn-sm">CLI Docs</a>
+        <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Dropdown -->
+    <div class="mobile-drawer">
+      <div class="pip-install-box" style="width: 100%; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+            <button type="button" class="tool-mini-btn active" data-pkg="pip">pip</button>
+            <button type="button" class="tool-mini-btn" data-pkg="uv">uv</button>
+          </div>
+          <span style="color: var(--text-muted);">$</span>
+          <span class="pip-command-text">pip install devinfra</span>
+        </div>
+        <button class="pip-copy-btn" title="Copy command" aria-label="Copy command">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+      </div>
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="getting-started.html" class="nav-link active" aria-current="page">Getting Started</a>
+      <a href="docs.html" class="nav-link">Documentation</a>
+      <a href="examples.html" class="nav-link">Examples</a>
+      <a href="downloads.html" class="nav-link">Downloads</a>
+      <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="nav-link" style="color: var(--color-blue); font-weight: 600;">move2move.tech ↗</a>
+      <a href="docs.html" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">CLI Docs</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding: 3.5rem 1.5rem 5rem; max-width: 860px;">
+    
+    <div style="margin-bottom: 2.5rem;">
+      <span class="section-tag">Quick Start</span>
+      <h1 style="font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.75rem;">
+        Getting Started with devinfra
+      </h1>
+      <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6;">
+        Install the CLI, verify your ambient cloud credentials, generate a declarative application manifest, and preview your execution DAG in under five minutes.
+      </p>
+    </div>
+
+    <!-- Prerequisites Callout -->
+    <div class="callout info">
+      <div class="callout-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        Prerequisites
+      </div>
+      <p style="margin-bottom: 0.25rem;">Before starting, verify you have:</p>
+      <ul style="margin-bottom: 0; padding-left: 1.25rem;">
+        <li>Python 3.11+ installed (<code>python --version</code>)</li>
+        <li>Cloud credentials configured in your environment, credentials file, or ambient role</li>
+        <li>Docker (optional; only needed if building container images)</li>
+      </ul>
+    </div>
+
+    <!-- Step 1: Installation -->
+    <section style="margin: 3rem 0;">
+      <h2 style="font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.015em;">
+        1. Install devinfra CLI via uv or pip
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+        Install <code>devinfra</code> using <strong>uv</strong> (recommended for ultra-fast, isolated tool execution) or standard <strong>pip</strong>:
+      </p>
+
+      <div class="tabs-container">
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="inst-uv">uv (Recommended)</button>
+          <button class="tab-btn" data-tab="inst-pip">pip install (Standard)</button>
+          <button class="tab-btn" data-tab="inst-git">From Source (Editable)</button>
+          <button class="tab-btn" data-tab="inst-desktop">Desktop App (.exe / .msi)</button>
+        </div>
+
+        <div id="inst-uv" class="tab-content active">
+          <div class="code-box">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code><span class="token-com"># Option 1: Standalone CLI tool via uv (isolated environment, no activation needed)</span>
+uv tool install devinfra
+
+<span class="token-com"># Option 2: Add devinfra to your uv project / pyproject.toml</span>
+uv add devinfra
+
+<span class="token-com"># Option 3: In an existing activated virtual environment</span>
+uv pip install devinfra</code></pre>
+          </div>
+        </div>
+
+        <div id="inst-pip" class="tab-content">
+          <div class="code-box">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code><span class="token-com"># Create and activate virtual environment</span>
+python -m venv .venv
+
+<span class="token-com"># Windows PowerShell:</span>
+.venv\Scripts\Activate.ps1
+<span class="token-com"># Linux / macOS:</span>
+source .venv/bin/activate
+
+<span class="token-com"># Install devinfra CLI</span>
+pip install devinfra</code></pre>
+          </div>
+        </div>
+
+        <div id="inst-git" class="tab-content">
+          <div class="code-box">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code><span class="token-com"># Clone repository and install in editable mode</span>
+git clone https://github.com/Move2Move/cloud-monitoring.git
+cd cloud-monitoring
+python -m venv .venv
+source .venv/bin/activate  <span class="token-com"># or .venv\Scripts\Activate.ps1</span>
+pip install -e ".[dev]"
+<span class="token-com"># Or with uv: uv pip install -e ".[dev]"</span></code></pre>
+          </div>
+        </div>
+
+        <div id="inst-desktop" class="tab-content">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+              <div>
+                <h4 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem;">DevInfra Desktop Application (v0.1.3 Stable)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Standalone GUI client with embedded FastAPI runtime, interactive topology visualizer, and operations console.</p>
+              </div>
+              <a href="downloads.html" class="btn btn-primary btn-sm">All Downloads &amp; Checksums &rarr;</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" download class="btn btn-secondary btn-sm" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" title="Windows 11/10 64-bit User Installer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Windows User Installer (.exe &bull; 182 MB)
+              </a>
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" download class="btn btn-secondary btn-sm" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" title="Enterprise Windows System Installer (WiX)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Windows System Installer (.msi &bull; 186 MB)
+              </a>
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/devinfra_0.1.3_amd64.deb" download class="btn btn-secondary btn-sm" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" title="Ubuntu, Debian, Linux Mint, Pop!_OS">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Debian / Ubuntu Package (.deb &bull; 152 MB)
+              </a>
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-0.1.3.AppImage" download class="btn btn-secondary btn-sm" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" title="Universal Linux: Fedora, Arch, openSUSE, RHEL">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Universal Linux AppImage (.AppImage &bull; 152 MB)
+              </a>
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-linux-x64-0.1.3.tar.gz" download class="btn btn-secondary btn-sm" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" title="Generic standalone Linux tarball">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Generic Linux Tarball (.tar.gz &bull; 152 MB)
+              </a>
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-darwin-x64-0.1.3.zip" download class="btn btn-secondary btn-sm" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" title="macOS Universal Application Bundle (Apple Silicon &amp; Intel)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                macOS Universal Bundle (.zip &bull; 154 MB)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Diagnostics -->
+    <section style="margin: 3rem 0;">
+      <h2 style="font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.015em;">
+        2. Run automated diagnostics
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+        Verify local SQLite state storage and check active cloud caller identity:
+      </p>
+
+      <div class="code-box">
+        <div class="code-header">
+          <span class="code-lang">bash</span>
+          <button class="copy-btn">Copy</button>
+        </div>
+        <pre><code><span class="token-com"># Verify CLI version and environment</span>
+devinfra version
+
+<span class="token-com"># Inspect detected cloud credentials & identity</span>
+devinfra configure show
+
+<span class="token-com"># Run permission & storage pre-flight checks</span>
+devinfra doctor</code></pre>
+      </div>
+    </section>
+
+    <!-- Step 3: Project Init -->
+    <section style="margin: 3rem 0;">
+      <h2 style="font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.015em;">
+        3. Initialize your project
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+        Navigate to your project folder and run <code>devinfra init</code>. It inspects your project files (Node.js, Python, Go, Rust, Docker, or static HTML) and creates <code>platform.yaml</code>:
+      </p>
+
+      <div class="code-box">
+        <div class="code-header">
+          <span class="code-lang">bash</span>
+          <button class="copy-btn">Copy</button>
+        </div>
+        <pre><code>devinfra init</code></pre>
+      </div>
+
+      <p style="color: var(--text-secondary); margin: 0.75rem 0 0.5rem;">
+        Example <code>platform.yaml</code> generated:
+      </p>
+
+      <div class="code-box">
+        <div class="code-header">
+          <span class="code-lang">yaml</span>
+          <button class="copy-btn">Copy</button>
+        </div>
+        <pre><code><span class="token-key">project</span>:
+  <span class="token-key">name</span>: <span class="token-str">my-app</span>
+  <span class="token-key">provider</span>: <span class="token-str">cloud</span>
+  <span class="token-key">region</span>: <span class="token-str">us-east-1</span>
+  <span class="token-key">environment</span>: <span class="token-str">production</span>
+
+<span class="token-key">services</span>:
+  <span class="token-key">web</span>:
+    <span class="token-key">type</span>: <span class="token-str">static</span>
+    <span class="token-key">source</span>: <span class="token-str">./dist</span>
+    <span class="token-key">deploy</span>: <span class="token-str">object-storage</span>
+    <span class="token-key">cdn</span>: <span class="token-num">true</span></code></pre>
+      </div>
+    </section>
+
+    <!-- Step 4: Plan & Deploy -->
+    <section style="margin: 3rem 0;">
+      <h2 style="font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.015em;">
+        4. Validate, plan, and deploy
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+        Compute the topological DAG diff and deploy live to your cloud account:
+      </p>
+
+      <div class="code-box">
+        <div class="code-header">
+          <span class="code-lang">bash</span>
+          <button class="copy-btn">Copy</button>
+        </div>
+        <pre><code><span class="token-com"># Validate configuration schema</span>
+devinfra validate
+
+<span class="token-com"># Preview execution plan diff</span>
+devinfra plan
+
+<span class="token-com"># Deploy live infrastructure</span>
+devinfra deploy
+
+<span class="token-com"># Check status and detect out-of-band drift</span>
+devinfra status --drift
+
+<span class="token-com"># Open local dashboard on 127.0.0.1:8765</span>
+devinfra dashboard</code></pre>
+      </div>
+
+      <div class="callout tip" style="margin-top: 1.25rem;">
+        <div class="callout-title">Interactive Local Web Console</div>
+        <p style="margin-bottom: 0;">
+          Running <code>devinfra dashboard</code> launches an integrated web console on <code>http://127.0.0.1:8765</code>. It displays your interactive <strong>Topology DAG</strong>, real-time <strong>Performance Telemetry</strong>, and <strong>Workload Cost Simulations</strong> with in-browser deployment controls. See the <a href="docs.html#ui-dashboard" style="color: var(--color-blue); font-weight: 500;">Local Web Console Guide &rarr;</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Step 5: Teardown -->
+    <section style="margin: 3rem 0;">
+      <h2 style="font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.015em;">
+        5. Clean teardown
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+        When finished, tear down all tracked resources cleanly:
+      </p>
+
+      <div class="code-box">
+        <div class="code-header">
+          <span class="code-lang">bash</span>
+          <button class="copy-btn">Copy</button>
+        </div>
+        <pre><code>devinfra destroy</code></pre>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 3.5rem;">
+      <a href="index.html" class="btn btn-outline">&larr; Back to Overview</a>
+      <a href="docs.html" class="btn btn-primary">CLI Reference &rarr;</a>
+    </div>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-wrapper" style="margin-bottom: 0.5rem;">
+            <a href="index.html" class="brand-logo">
+              <span>devinfra</span>
+            </a>
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="brand-tag brand-tag-link" title="Visit move2move.tech">by move2move ↗</a>
+          </div>
+          <p>
+            A product by <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">move2move</a>. Local-first developer infrastructure platform CLI over your own cloud accounts.
+          </p>
+          <div style="margin-top: 0.85rem;">
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm footer-ext-btn">
+              <span>Visit move2move.tech</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="examples.html">Examples</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
+            <li><a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" style="color: var(--color-blue); font-weight: 500;">move2move.tech ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Reference</h4>
+          <ul>
+            <li><a href="docs.html#cmd-init">devinfra init</a></li>
+            <li><a href="docs.html#cmd-plan">devinfra plan</a></li>
+            <li><a href="docs.html#cmd-deploy">devinfra deploy</a></li>
+            <li><a href="docs.html#cmd-status">devinfra status</a></li>
+            <li><a href="docs.html#ui-dashboard">devinfra dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <ul>
+            <li><a href="docs.html#architecture-state">SQLite State</a></li>
+            <li><a href="docs.html#declarative-spec">platform.yaml</a></li>
+            <li><a href="docs.html#security">Zero Exfiltration</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 devinfra &bull; A <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">move2move</a> product (<a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">move2move.tech</a>). MIT License.</div>
+        <div>Install via <code>pip install devinfra</code> or <code>uv tool install devinfra</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Scroll to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>devinfra — Local-First Developer Infrastructure Platform</title>
+  <meta name="description"
+    content="A local-first developer infrastructure platform. Plan, deploy, and observe full-stack apps directly on your own cloud.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-container">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-logo">
+          <span>devinfra</span>
+        </a>
+        <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="brand-tag brand-tag-link"
+          title="Visit official move2move website">by move2move ↗</a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Overview</a></li>
+          <li><a href="getting-started.html" class="nav-link">Getting Started</a></li>
+          <li><a href="docs.html" class="nav-link">Documentation</a></li>
+          <li><a href="examples.html" class="nav-link">Examples</a></li>
+          <li><a href="downloads.html" class="nav-link">Downloads</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="pip-install-box" data-active="pip">
+          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+            <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install">pip</button>
+            <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install">uv</button>
+          </div>
+          <span style="color: var(--text-muted);">$</span>
+          <span class="pip-command-text">pip install devinfra</span>
+          <button class="pip-copy-btn" title="Copy install command" aria-label="Copy install command">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+        <a href="getting-started.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Dropdown -->
+    <div class="mobile-drawer">
+      <div class="pip-install-box" style="width: 100%; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+            <button type="button" class="tool-mini-btn active" data-pkg="pip">pip</button>
+            <button type="button" class="tool-mini-btn" data-pkg="uv">uv</button>
+          </div>
+          <span style="color: var(--text-muted);">$</span>
+          <span class="pip-command-text">pip install devinfra</span>
+        </div>
+        <button class="pip-copy-btn" title="Copy command" aria-label="Copy command">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+      <a href="index.html" class="nav-link active" aria-current="page">Overview</a>
+      <a href="getting-started.html" class="nav-link">Getting Started</a>
+      <a href="docs.html" class="nav-link">Documentation</a>
+      <a href="examples.html" class="nav-link">Examples</a>
+      <a href="downloads.html" class="nav-link">Downloads</a>
+      <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="nav-link"
+        style="color: var(--color-blue); font-weight: 600;">move2move.tech ↗</a>
+      <a href="downloads.html" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">Download Desktop App</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="hero-eyebrow-link"
+              title="Visit official move2move website (move2move.tech)">
+              <span>A move2move product</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <span style="color: var(--border-color);">&bull;</span>
+            <span>Python 3.11+</span>
+            <span style="color: var(--border-color);">&bull;</span>
+            <span>Local-First Control Plane</span>
+            <span style="color: var(--border-color);">&bull;</span>
+            <a href="downloads.html" style="color: var(--color-blue); text-decoration: none; font-weight: 600;">Desktop App v0.1.3 &darr;</a>
+          </div>
+
+          <h1 class="hero-title">
+            Developer platform experience.<br>
+            Directly on your own cloud.
+          </h1>
+
+          <p class="hero-subtitle">
+            A local-first developer infrastructure platform. Plan, deploy, and observe full-stack apps directly on your own cloud.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="downloads.html" class="btn btn-primary btn-lg" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Desktop App</span>
+            </a>
+            <a href="getting-started.html" class="btn btn-outline btn-lg">Quick Start Guide</a>
+            <a href="docs.html" class="btn btn-outline btn-lg">CLI Documentation</a>
+          </div>
+
+          <!-- Hero Quick Install Snippet with pip & uv toggle -->
+          <div class="hero-install-box">
+            <div class="hero-install-header">
+              <div class="install-tool-pills" role="tablist" aria-label="Choose installer tool">
+                <button type="button" class="tool-pill active" data-pkg="pip">pip</button>
+                <button type="button" class="tool-pill" data-pkg="uv">uv (fast)</button>
+              </div>
+              <span class="hero-install-note">One-click copy &bull; Python 3.11+</span>
+            </div>
+            <div class="hero-install-body">
+              <div class="hero-cmd-display-wrap">
+                <span style="color: var(--text-muted); margin-right: 0.5rem;">$</span>
+                <span id="hero-cmd-display" class="hero-cmd-text">pip install devinfra</span>
+              </div>
+              <button type="button" class="pip-copy-btn hero-copy-btn" title="Copy install command"
+                aria-label="Copy install command">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Desktop App Download Banner beneath CLI box -->
+          <div style="margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-secondary); flex-wrap: wrap;">
+            <span>Prefer a desktop app?</span>
+            <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" download style="color: var(--color-blue); font-weight: 600; text-decoration: underline;">
+              Download DevInfra for Windows (.exe, 182 MB)
+            </a>
+            <span style="color: var(--border-color);">&bull;</span>
+            <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" download style="color: var(--text-secondary); text-decoration: underline;">.MSI (186 MB)</a>
+            <span style="color: var(--border-color);">&bull;</span>
+            <a href="downloads.html" style="color: var(--text-primary); font-weight: 600;">macOS &amp; Linux &rarr;</a>
+          </div>
+
+          <!-- Architectural Highlights Pills -->
+          <div class="hero-highlights">
+            <div class="hero-highlight-pill" title="No tokens leave your machine">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Zero SaaS Exfiltration</span>
+            </div>
+            <div class="hero-highlight-pill" title="Native Cloud SDK Execution">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Direct Cloud SDKs</span>
+            </div>
+            <div class="hero-highlight-pill" title="Local ACID transaction state">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+              <span>Local SQLite State</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Technology Strip -->
+    <div class="trust-strip reveal">
+      <div class="container">
+        <div class="trust-label">Architected for native cloud primitives</div>
+        <div class="trust-logos">
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span>Direct Cloud SDKs</span>
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span>SQLite ACID State</span>
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Zero SaaS Exfiltration</span>
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Topological DAG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Features Section -->
+    <section id="features" class="container reveal" style="padding: 3.5rem 1.5rem 1.5rem;">
+      <div class="section-header">
+        <span class="section-tag">Core Features</span>
+        <h2 class="section-title">A developer CLI built for control and speed</h2>
+        <p class="section-desc">
+          Replace heavyweight infrastructure workflows with a single declarative manifest, direct cloud orchestration,
+          and authoritative local state.
+        </p>
+      </div>
+
+      <div class="feature-grid reveal-stagger">
+        <!-- Card 1 -->
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Zero Credential Exfiltration</h3>
+          <p>
+            Runs entirely on your machine. Ambient cloud credentials stay in memory. No tokens are sent to external
+            servers or hosted platforms.
+          </p>
+          <div class="card-badges">
+            <span class="badge">Local-First</span>
+            <span class="badge">Air-Gapped</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3>Direct Cloud Native SDKs</h3>
+          <p>
+            Pure Python orchestration via native cloud APIs. No Terraform state corruption, no OpenTofu binaries, and
+            no CLI subprocess wrapping.
+          </p>
+          <div class="card-badges">
+            <span class="badge">Cloud Native</span>
+            <span class="badge">No Subprocess</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
+          <h3>Authoritative SQLite State</h3>
+          <p>
+            State is persisted locally in <code>.platform/state.db</code> with advisory file locks, SHA-256 config
+            hashing, and drift detection.
+          </p>
+          <div class="card-badges">
+            <span class="badge">ACID</span>
+            <span class="badge">Drift Detection</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+              </path>
+            </svg>
+          </div>
+          <h3>Static Sites &amp; Global Edge CDN</h3>
+          <p>
+            Differential content sync, automatic MIME type detection, origin access controls, and instant edge
+            cache invalidations.
+          </p>
+          <div class="card-badges">
+            <span class="badge">Static Sites</span>
+            <span class="badge">Instant Sync</span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <h3>Container Orchestration</h3>
+          <p>
+            Builds container images, provisions deployment services, and manages health checks with
+            zero-downtime rolling updates.
+          </p>
+          <div class="card-badges">
+            <span class="badge">Containers</span>
+            <span class="badge">Load Balanced</span>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+            </svg>
+          </div>
+          <h3>Serverless Functions &amp; APIs</h3>
+          <p>
+            Automated bundling for Python and Node.js runtimes, least-privilege security roles, and automated HTTP
+            gateway routing.
+          </p>
+          <div class="card-badges">
+            <span class="badge">Serverless</span>
+            <span class="badge">API Gateway</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI Dashboard Showcase Section -->
+    <section id="dashboard" class="container reveal dashboard-showcase-section">
+      <div class="section-header">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span class="section-tag">Local-First Web Console</span>
+            <h2 class="section-title">A visual control plane on localhost:8765</h2>
+            <p class="section-desc">
+              Run <code>devinfra dashboard</code> for full visual observability. Inspect topological DAGs, monitor live telemetry, simulate workload costs, and audit state transitions without leaving your machine.
+            </p>
+          </div>
+          <a href="docs.html#ui-dashboard" class="btn btn-outline" style="align-self: flex-start;">
+            <span>Explore Dashboard Docs</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dashboard Interactive Tab Navigation -->
+      <div class="dash-tabs-nav" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="dash-tab-btn active" data-dash-tab="overview">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>System Overview</span>
+        </button>
+        <button type="button" class="dash-tab-btn" data-dash-tab="topology">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span>Topology DAG</span>
+        </button>
+        <button type="button" class="dash-tab-btn" data-dash-tab="simulation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Workload Simulation</span>
+        </button>
+        <button type="button" class="dash-tab-btn" data-dash-tab="telemetry">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Traffic Telemetry</span>
+        </button>
+        <button type="button" class="dash-tab-btn" data-dash-tab="services">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          <span>Services Catalog</span>
+        </button>
+        <button type="button" class="dash-tab-btn" data-dash-tab="audit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Audit History</span>
+        </button>
+      </div>
+
+      <!-- Browser Frame Mockup -->
+      <div class="browser-mockup">
+        <div class="browser-topbar">
+          <div class="browser-dots">
+            <span class="browser-dot red"></span>
+            <span class="browser-dot yellow"></span>
+            <span class="browser-dot green"></span>
+          </div>
+          <div class="browser-address">
+            <span>🔒</span>
+            <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span id="dash-showcase-path">/overview</span>
+          </div>
+          <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted); margin-left: auto;">FastAPI &bull; Localhost Only</span>
+        </div>
+        <div class="browser-body">
+          <img id="dash-showcase-img" src="assets/dashboard/dashboard-overview.jpg" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy">
+        </div>
+        <div class="browser-caption">
+          <div>
+            <strong id="dash-showcase-title">System Overview &amp; Telemetry Health Gauges:</strong>
+            <span id="dash-showcase-desc" style="margin-left: 0.35rem;">Live control plane state and normalized run-rate meters for CPU load, memory headroom, request ingress, and HTTP 5xx error rates.</span>
+          </div>
+          <span class="badge" id="dash-showcase-badge">Real-Time Telemetry</span>
+        </div>
+      </div>
+
+      <!-- Feature Highlight Cards for Dashboard -->
+      <div class="dash-modules-grid reveal-stagger">
+        <div class="dash-module-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Zero Cloud Exfiltration
+          </h4>
+          <p>Runs entirely on your local machine at <code>127.0.0.1</code>. No tokens, manifests, or metrics are ever sent to hosted SaaS vendor backends.</p>
+        </div>
+        <div class="dash-module-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            Interactive Topology DAG
+          </h4>
+          <p>Visually inspect dependency trees across 4 distinct layers: Application Intent, Ingress &amp; Edge, Compute &amp; Runtime, and Storage Primitives.</p>
+        </div>
+        <div class="dash-module-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Discrete-Event Simulator
+          </h4>
+          <p>Predict diurnal and flash-crowd latency percentiles (p50, p95, p99), autoscaling replica limits, and monthly cloud spend before deploying.</p>
+        </div>
+        <div class="dash-module-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Normalized Telemetry
+          </h4>
+          <p>Live health gauges and multi-service time-series graphs for CPU saturation, memory headroom reserves, and request volume trends.</p>
+        </div>
+        <div class="dash-module-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            ACID Audit History
+          </h4>
+          <p>Every plan and deploy operation is permanently logged in local SQLite with plan references, applied primitives, and SHA-256 config hashes.</p>
+        </div>
+        <div class="dash-module-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            In-Browser Cloud Ops
+          </h4>
+          <p>Trigger <code>Plan Changes</code> (<code>Ctrl+P</code>), <code>Deploy Live</code> (<code>Ctrl+D</code>), or run pre-flight drift diagnostics right from your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DevInfra Desktop Application Showcase Section -->
+    <section id="desktop-app" class="container reveal" style="padding: 1.5rem 1.5rem 3.5rem;">
+      <div style="background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.5rem 2rem; position: relative; overflow: hidden; box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.08);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem;">
+          <div style="max-width: 620px;">
+            <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.775rem; font-weight: 600; color: var(--text-primary); margin-bottom: 1rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span>DevInfra Desktop Application &bull; v0.1.3 Stable</span>
+            </div>
+            <h2 style="font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.75rem; color: var(--text-primary);">
+              Your local control plane in a dedicated desktop app
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+              Prefer a standalone native application over the terminal? DevInfra Desktop embeds the entire local control plane, interactive DAG topology viewer, discrete-event simulator, and SQLite state manager directly onto your workstation.
+            </p>
+
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" class="btn btn-primary" download style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download for Windows (.exe)</span>
+                <span style="font-size: 0.75rem; opacity: 0.8;">(182 MB)</span>
+              </a>
+              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" class="btn btn-outline" download style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                <span>Windows MSI (186 MB)</span>
+              </a>
+              <a href="downloads.html" class="btn btn-outline">
+                <span>All Platforms (Mac, Linux) &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; min-width: 270px; box-shadow: var(--shadow-sm);">
+            <div style="font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 0.75rem;">
+              Direct Downloads
+            </div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Windows User Installer (.exe, 182.1 MB)</a></li>
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Windows System Installer (.msi, 186.0 MB)</a></li>
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-win32-x64-0.1.3.zip" download style="color: var(--text-secondary); text-decoration: none;">&bull; Windows Portable Standalone (.zip, 185.8 MB)</a></li>
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/devinfra_0.1.3_amd64.deb" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Debian / Ubuntu Package (.deb, 152.3 MB)</a></li>
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-0.1.3.AppImage" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Universal Linux AppImage (.AppImage, 152.2 MB)</a></li>
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-linux-x64-0.1.3.tar.gz" download style="color: var(--text-secondary); text-decoration: none;">&bull; Generic Linux Tarball (.tar.gz, 152.3 MB)</a></li>
+              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-darwin-x64-0.1.3.zip" download style="color: var(--text-secondary); text-decoration: none;">&bull; macOS Universal Bundle (.zip, 154.3 MB)</a></li>
+              <li style="border-top: 1px solid var(--border-color); padding-top: 0.5rem; margin-top: 0.25rem;">
+                <a href="downloads.html#checksums" style="color: var(--text-muted); font-size: 0.75rem;">View SHA-256 Checksums &amp; Instructions &rarr;</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow Execution Pipeline -->
+    <section id="workflow" class="container reveal" style="padding: 2.5rem 1.5rem 3.5rem;">
+      <div class="section-header">
+        <span class="section-tag">Deterministic Pipeline</span>
+        <h2 class="section-title">How the execution engine plans and deploys</h2>
+        <p class="section-desc">
+          Click any phase below to inspect how declarative intent translates deterministically into cloud infrastructure.
+        </p>
+      </div>
+
+      <div class="workflow-row">
+        <div class="workflow-card active" data-step="0">
+          <div class="workflow-num">STEP 01</div>
+          <h4>Declarative Intent</h4>
+          <p>platform.yaml defines frontend, API, function, or worker components.</p>
+        </div>
+        <div class="workflow-card" data-step="1">
+          <div class="workflow-num">STEP 02</div>
+          <h4>DAG Planning</h4>
+          <p>Calculates topological dependency diff against local SQLite state.</p>
+        </div>
+        <div class="workflow-card" data-step="2">
+          <div class="workflow-num">STEP 03</div>
+          <h4>Cloud Execution</h4>
+          <p>Provisions cloud resources with exponential backoff retries.</p>
+        </div>
+        <div class="workflow-card" data-step="3">
+          <div class="workflow-num">STEP 04</div>
+          <h4>ACID State Commit</h4>
+          <p>Records execution hash, sets cloud tags, and opens telemetry.</p>
+        </div>
+      </div>
+
+      <div id="workflow-detail-box" class="workflow-detail-box">
+        <strong>1. Declarative Intent (platform.yaml):</strong> Define high-level application intent (static frontend,
+        containers, serverless functions, or background workers) in a simple declarative YAML file without dealing with cloud
+        resource boilerplate.
+      </div>
+    </section>
+
+    <!-- Bottom Callout Banner -->
+    <section class="container reveal" style="padding-bottom: 5rem;">
+      <div class="cta-banner">
+        <div>
+          <span class="cta-tag">Ready to deploy?</span>
+          <h3 class="cta-title">Deploy your first service in minutes</h3>
+          <p class="cta-desc">
+            Install the CLI via <code>uv</code> or <code>pip</code> and run <code>devinfra init</code> inside your project directory.
+          </p>
+          <div class="cta-cmd-box">
+            <span>$</span>
+            <code>pip install devinfra && devinfra init</code>
+            <button type="button" class="pip-copy-btn" data-copy="pip install devinfra && devinfra init" title="Copy command" aria-label="Copy command">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="getting-started.html" class="btn btn-primary btn-lg">Quick Start Guide</a>
+          <a href="docs.html" class="btn btn-outline btn-lg">Browse CLI Docs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-wrapper" style="margin-bottom: 0.5rem;">
+            <a href="index.html" class="brand-logo">
+              <span>devinfra</span>
+            </a>
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="brand-tag brand-tag-link"
+              title="Visit move2move.tech">by move2move ↗</a>
+          </div>
+          <p>
+            A product by <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer"
+              class="footer-link-highlight">move2move</a>. Local-first developer infrastructure platform CLI over your
+            own cloud accounts.
+          </p>
+          <div style="margin-top: 0.85rem;">
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer"
+              class="btn btn-outline btn-sm footer-ext-btn">
+              <span>Visit move2move.tech</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="examples.html">Examples</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
+            <li><a href="https://move2move.tech" target="_blank" rel="noopener noreferrer"
+                style="color: var(--color-blue); font-weight: 500;">move2move.tech ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Commands</h4>
+          <ul>
+            <li><a href="docs.html#cmd-init">devinfra init</a></li>
+            <li><a href="docs.html#cmd-plan">devinfra plan</a></li>
+            <li><a href="docs.html#cmd-deploy">devinfra deploy</a></li>
+            <li><a href="docs.html#cmd-status">devinfra status</a></li>
+            <li><a href="docs.html#ui-dashboard">devinfra dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Targets</h4>
+          <ul>
+            <li><a href="examples.html#static-site">Static Sites &amp; CDN</a></li>
+            <li><a href="examples.html#fastapi-app">Container Services</a></li>
+            <li><a href="examples.html#node-app">Serverless Functions</a></li>
+            <li><a href="examples.html#vm-app">Virtual Machines</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 devinfra &bull; A <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer"
+            class="footer-link-highlight">move2move</a> product (<a href="https://move2move.tech" target="_blank"
+            rel="noopener noreferrer" class="footer-link-highlight">move2move.tech</a>). MIT License.</div>
+        <div>Install via <code>pip install devinfra</code> or <code>uv tool install devinfra</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Scroll to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

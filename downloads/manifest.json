@@ -1,0 +1,84 @@
+{
+  "name": "DevInfra Desktop",
+  "version": "0.1.3",
+  "releaseDate": "2026-11-26T14:31:04Z",
+  "channel": "stable",
+  "platforms": {
+    "windows": {
+      "exe": {
+        "filename": "DevInfraSetup.exe",
+        "versionedFilename": "DevInfra-Setup-0.1.3-x64.exe",
+        "type": "installer",
+        "format": "exe",
+        "sizeFormatted": "182.1 MB",
+        "sha256": "6e75f221866c6a967c8ba794cd7cc61486693fe0be07453dfe6f2ee45c8bf5ef",
+        "description": "Standard 1-click Windows installer with Desktop and Start Menu shortcuts."
+      },
+      "msi": {
+        "filename": "DevInfraSetup.msi",
+        "versionedFilename": "DevInfra-0.1.3-x64.msi",
+        "type": "enterprise-installer",
+        "format": "msi",
+        "sizeFormatted": "186.0 MB",
+        "sha256": "ece34ba6bc1fd5fe5f52890340aa0cafce1535b8c6357f29c58c0188790e7969",
+        "description": "Enterprise Windows MSI installer compiled with WiX toolset. Supports silent installation (msiexec /i DevInfra.msi /qn) and custom directory selection."
+      },
+      "zip": {
+        "filename": "DevInfra-win32-x64-0.1.3.zip",
+        "type": "portable",
+        "format": "zip",
+        "sizeFormatted": "185.8 MB",
+        "sha256": "23872fe0d854a8943ea22775fff14ef7b2a73b0a70d995074c08f9b13291599e",
+        "description": "Standalone portable ZIP for Windows 64-bit. Extract and run without installation."
+      }
+    },
+    "linux": {
+      "deb": {
+        "filename": "devinfra_0.1.3_amd64.deb",
+        "type": "debian-package",
+        "format": "deb",
+        "arch": "amd64 / x86_64",
+        "sizeFormatted": "152.3 MB",
+        "sha256": "a907f83545fa9631f6747850908e6d6acd80c7ade2001addf5937f06116b2b19",
+        "description": "Standard Debian/Ubuntu package for Ubuntu, Debian, Linux Mint, Pop!_OS, and Elementary OS. Install with: sudo dpkg -i devinfra_0.1.3_amd64.deb"
+      },
+      "appimage": {
+        "filename": "DevInfra-0.1.3.AppImage",
+        "type": "universal-appimage",
+        "format": "AppImage",
+        "arch": "x86_64",
+        "sizeFormatted": "152.2 MB",
+        "sha256": "39192324e49ea9d0d0db1a0f0523c9b47cba0637e4951f32170385272535bab3",
+        "description": "Universal standalone executable AppImage for Fedora, Arch Linux, Manjaro, openSUSE, RHEL, CentOS, and Rocky Linux. Run with: chmod +x DevInfra-0.1.3.AppImage && ./DevInfra-0.1.3.AppImage"
+      },
+      "tar_gz": {
+        "filename": "DevInfra-linux-x64-0.1.3.tar.gz",
+        "type": "portable-tarball",
+        "format": "tar.gz",
+        "arch": "x86_64",
+        "sizeFormatted": "152.3 MB",
+        "sha256": "8a426f1d06a30a39268fa8da714d807c30c4fd8f980daa6e92aea5f14ce0cae5",
+        "description": "Generic standalone Linux tarball for all distributions. Extract with: tar -xzf DevInfra-linux-x64-0.1.3.tar.gz"
+      }
+    },
+    "macos": {
+      "zip": {
+        "filename": "DevInfra-darwin-x64-0.1.3.zip",
+        "type": "portable",
+        "format": "zip",
+        "arch": "x64 / Rosetta",
+        "sizeFormatted": "154.3 MB",
+        "sha256": "6ccae03a94dd82c43489ef7ef7647c2593d757cad68f49f4db77a749042138ee",
+        "description": "macOS DevInfra.app standalone application bundle in ZIP archive."
+      }
+    },
+    "all_in_one": {
+      "filename": "DevInfra-All-Platforms-v0.1.3.zip",
+      "type": "multi-platform-bundle",
+      "format": "zip",
+      "sizeFormatted": "857.9 MB",
+      "sha256": "6e125b8968a494c135b5a3bd8f05e8cf75fe4d0b34a9d52fd73f424ebe12653e",
+      "description": "Consolidated distribution ZIP containing Windows MSI, Windows EXE, Linux ZIP, and macOS ZIP bundles."
+    }
+  }
+}

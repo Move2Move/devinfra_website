@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — devinfra CLI</title>
+  <meta name="description" content="Complete documentation and CLI reference for devinfra, including platform.yaml specification, all 15 commands, and local SQLite state store architecture.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-container">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-logo">
+          <span>devinfra</span>
+        </a>
+        <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="brand-tag brand-tag-link" title="Visit official move2move website">by move2move ↗</a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Overview</a></li>
+          <li><a href="getting-started.html" class="nav-link">Getting Started</a></li>
+          <li><a href="docs.html" class="nav-link active" aria-current="page">Documentation</a></li>
+          <li><a href="examples.html" class="nav-link">Examples</a></li>
+          <li><a href="downloads.html" class="nav-link">Downloads</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="pip-install-box" data-active="pip">
+          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+            <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install">pip</button>
+            <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install">uv</button>
+          </div>
+          <span style="color: var(--text-muted);">$</span>
+          <span class="pip-command-text">pip install devinfra</span>
+          <button class="pip-copy-btn" title="Copy install command" aria-label="Copy install command">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+        <a href="getting-started.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Dropdown -->
+    <div class="mobile-drawer">
+      <div class="pip-install-box" style="width: 100%; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+            <button type="button" class="tool-mini-btn active" data-pkg="pip">pip</button>
+            <button type="button" class="tool-mini-btn" data-pkg="uv">uv</button>
+          </div>
+          <span style="color: var(--text-muted);">$</span>
+          <span class="pip-command-text">pip install devinfra</span>
+        </div>
+        <button class="pip-copy-btn" title="Copy command" aria-label="Copy command">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+      </div>
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="getting-started.html" class="nav-link">Getting Started</a>
+      <a href="docs.html" class="nav-link active" aria-current="page">Documentation</a>
+      <a href="examples.html" class="nav-link">Examples</a>
+      <a href="downloads.html" class="nav-link">Downloads</a>
+      <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="nav-link" style="color: var(--color-blue); font-weight: 600;">move2move.tech ↗</a>
+      <a href="getting-started.html" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Docs Layout: Sidebar + Content -->
+  <div class="container">
+    <div class="docs-layout">
+      
+      <!-- Sticky Sidebar -->
+      <aside class="docs-sidebar">
+        <div class="docs-search-wrap">
+          <svg class="docs-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="doc-search" class="docs-search-input" placeholder="Search commands, specs...">
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading">Overview</div>
+          <ul class="docs-nav-list">
+            <li class="docs-nav-item"><a href="#core-principles">Core Architecture</a></li>
+            <li class="docs-nav-item"><a href="#declarative-spec">platform.yaml Spec</a></li>
+            <li class="docs-nav-item"><a href="#spec-services">Supported Targets</a></li>
+          </ul>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading">CLI Reference</div>
+          <ul class="docs-nav-list">
+            <li class="docs-nav-item"><a href="#cmd-init">devinfra init</a></li>
+            <li class="docs-nav-item"><a href="#cmd-configure">devinfra configure</a></li>
+            <li class="docs-nav-item"><a href="#cmd-doctor">devinfra doctor</a></li>
+            <li class="docs-nav-item"><a href="#cmd-validate">devinfra validate</a></li>
+            <li class="docs-nav-item"><a href="#cmd-plan">devinfra plan</a></li>
+            <li class="docs-nav-item"><a href="#cmd-deploy">devinfra deploy</a></li>
+            <li class="docs-nav-item"><a href="#cmd-status">devinfra status</a></li>
+            <li class="docs-nav-item"><a href="#cmd-destroy">devinfra destroy</a></li>
+            <li class="docs-nav-item"><a href="#cmd-resources">devinfra resources</a></li>
+            <li class="docs-nav-item"><a href="#cmd-logs">devinfra logs</a></li>
+            <li class="docs-nav-item"><a href="#cmd-metrics">devinfra metrics</a></li>
+            <li class="docs-nav-item"><a href="#cmd-costs">devinfra costs</a></li>
+            <li class="docs-nav-item"><a href="#cmd-dashboard">devinfra dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading">Local Web Console</div>
+          <ul class="docs-nav-list">
+            <li class="docs-nav-item"><a href="#ui-dashboard">Dashboard Overview</a></li>
+            <li class="docs-nav-item"><a href="downloads.html" style="color: var(--color-blue); font-weight: 500;">Desktop App Downloads ↗</a></li>
+            <li class="docs-nav-item"><a href="#dash-system-overview">System Overview</a></li>
+            <li class="docs-nav-item"><a href="#dash-services-catalog">Services Catalog</a></li>
+            <li class="docs-nav-item"><a href="#dash-topology-dag">Topology DAG</a></li>
+            <li class="docs-nav-item"><a href="#dash-telemetry">Metrics &amp; Telemetry</a></li>
+            <li class="docs-nav-item"><a href="#dash-simulation">Workload &amp; Cost Simulation</a></li>
+            <li class="docs-nav-item"><a href="#dash-audit-history">Deployments &amp; Audit Trail</a></li>
+            <li class="docs-nav-item"><a href="#dash-cloud-ops">In-Browser Operations</a></li>
+          </ul>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading">Architecture</div>
+          <ul class="docs-nav-list">
+            <li class="docs-nav-item"><a href="#architecture-state">SQLite State Store</a></li>
+            <li class="docs-nav-item"><a href="#security">Security &amp; Redaction</a></li>
+            <li class="docs-nav-item"><a href="#faq">FAQ &amp; Diagnostics</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Docs Content -->
+      <article class="docs-content">
+        
+        <div style="margin-bottom: 2rem;">
+          <span class="section-tag">Reference Manual</span>
+          <h1>Documentation &amp; CLI Reference</h1>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.65;">
+            Everything you need to configure, plan, and deploy cloud infrastructure with <code>devinfra</code> CLI.
+          </p>
+          <div class="pip-install-box" style="margin-top: 1rem; width: fit-content;" data-active="pip">
+            <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
+              <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install">pip</button>
+              <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install">uv</button>
+            </div>
+            <span style="color: var(--text-muted);">$</span>
+            <span class="pip-command-text">pip install devinfra</span>
+            <button class="pip-copy-btn" title="Copy install command" aria-label="Copy install command">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Core Architecture -->
+        <section id="core-principles" class="doc-searchable">
+          <h2>Core Principles</h2>
+          <p>
+            <code>devinfra</code> provides a local-first control plane engine for cloud orchestration with four core guarantees:
+          </p>
+          <div class="feature-grid" style="grid-template-columns: 1fr 1fr; margin-top: 1rem;">
+            <div class="feature-card">
+              <h3>1. Zero Credential Exfiltration</h3>
+              <p>Your cloud tokens, credentials, and state databases never leave your local machine or CI runner.</p>
+            </div>
+            <div class="feature-card">
+              <h3>2. Direct Native Cloud SDKs</h3>
+              <p>Pure Python execution via official native cloud SDKs. No Terraform state files or CLI wrappers.</p>
+            </div>
+            <div class="feature-card">
+              <h3>3. Authoritative Local State</h3>
+              <p>State is maintained in an ACID SQLite database at <code>.platform/state.db</code> with SHA-256 drift validation.</p>
+            </div>
+            <div class="feature-card">
+              <h3>4. Topological DAG Planning</h3>
+              <p>Computes minimal diffs (CREATE, UPDATE, DELETE, UNCHANGED) with confirmation gates on destructive actions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Declarative Spec -->
+        <section id="declarative-spec" class="doc-searchable">
+          <h2>Declarative Spec (platform.yaml)</h2>
+          <p>
+            A minimal <code>platform.yaml</code> defines global project settings and individual application components:
+          </p>
+
+          <div class="code-box">
+            <div class="code-header">
+              <span class="code-lang">yaml</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code><span class="token-key">project</span>:
+  <span class="token-key">name</span>: <span class="token-str">acme-production</span>       <span class="token-com"># Unique project namespace</span>
+  <span class="token-key">provider</span>: <span class="token-str">cloud</span>             <span class="token-com"># Cloud provider</span>
+  <span class="token-key">region</span>: <span class="token-str">us-east-1</span>          <span class="token-com"># Target deployment region</span>
+  <span class="token-key">environment</span>: <span class="token-str">production</span>   <span class="token-com"># dev, staging, or production</span>
+
+<span class="token-key">services</span>:
+  <span class="token-com"># Static Frontend on Object Storage &amp; Edge CDN</span>
+  <span class="token-key">frontend</span>:
+    <span class="token-key">type</span>: <span class="token-str">static</span>
+    <span class="token-key">source</span>: <span class="token-str">./dist</span>
+    <span class="token-key">deploy</span>: <span class="token-str">object-storage</span>
+    <span class="token-key">cdn</span>: <span class="token-num">true</span>
+
+  <span class="token-com"># Containerized API Service</span>
+  <span class="token-key">api</span>:
+    <span class="token-key">type</span>: <span class="token-str">web</span>
+    <span class="token-key">source</span>: <span class="token-str">./api</span>
+    <span class="token-key">runtime</span>: <span class="token-str">python</span>
+    <span class="token-key">deploy</span>: <span class="token-str">container</span>
+    <span class="token-key">port</span>: <span class="token-num">8000</span>
+    <span class="token-key">resources</span>:
+      <span class="token-key">cpu</span>: <span class="token-num">1.0</span>
+      <span class="token-key">memory</span>: <span class="token-str">2GB</span>
+
+  <span class="token-com"># Serverless Function Handler</span>
+  <span class="token-key">webhook</span>:
+    <span class="token-key">type</span>: <span class="token-str">function</span>
+    <span class="token-key">source</span>: <span class="token-str">./webhook</span>
+    <span class="token-key">runtime</span>: <span class="token-str">python</span>
+    <span class="token-key">deploy</span>: <span class="token-str">function</span>
+    <span class="token-key">entrypoint</span>: <span class="token-str">handler.main</span>
+
+  <span class="token-com"># Dedicated Worker VM</span>
+  <span class="token-key">worker</span>:
+    <span class="token-key">type</span>: <span class="token-str">worker</span>
+    <span class="token-key">source</span>: <span class="token-str">./worker</span>
+    <span class="token-key">deploy</span>: <span class="token-str">vm</span>
+    <span class="token-key">resources</span>:
+      <span class="token-key">cpu</span>: <span class="token-num">2.0</span>
+      <span class="token-key">memory</span>: <span class="token-str">4GB</span></code></pre>
+          </div>
+
+          <h3 id="spec-services">Supported Service Types</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Deploy Target</th>
+                  <th>Cloud Primitives Provisioned</th>
+                  <th>Use Cases</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>static</code></td>
+                  <td><code>object-storage</code></td>
+                  <td>Object Storage Bucket, Edge CDN, Origin Access Policy</td>
+                  <td>React, Vite, Vue, Astro, HTML</td>
+                </tr>
+                <tr>
+                  <td><code>web</code></td>
+                  <td><code>container</code></td>
+                  <td>Container Registry, Container Service, Load Balancer</td>
+                  <td>FastAPI, Express, Django, Next.js</td>
+                </tr>
+                <tr>
+                  <td><code>function</code></td>
+                  <td><code>function</code></td>
+                  <td>Serverless Function, IAM Role, HTTP API Gateway</td>
+                  <td>Micro-endpoints, webhooks</td>
+                </tr>
+                <tr>
+                  <td><code>worker</code></td>
+                  <td><code>vm</code></td>
+                  <td>Virtual Machine, Launch Template, Attached Volume, Log Agent</td>
+                  <td>Celery queues, heavy background jobs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section: CLI Reference -->
+        <section id="cli-reference" class="doc-searchable">
+          <h2>CLI Command Reference</h2>
+          <p>
+            All <code>devinfra</code> commands support <code>--json</code> for programmatic integration in CI/CD pipelines.
+          </p>
+
+          <!-- init -->
+          <div id="cmd-init" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra init [directory]</code></h3>
+            <p>Inspects directory, detects application framework, and creates a tailored <code>platform.yaml</code>.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra init           <span class="token-com"># Interactive prompts</span>
+devinfra init -y        <span class="token-com"># Non-interactive mode (auto-accept defaults)</span></code></pre>
+            </div>
+          </div>
+
+          <!-- configure -->
+          <div id="cmd-configure" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra configure show</code></h3>
+            <p>Displays active cloud caller identity (Account ID, User or Role ARN) without leaking secrets.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra configure show
+devinfra configure show --json</code></pre>
+            </div>
+          </div>
+
+          <!-- doctor -->
+          <div id="cmd-doctor" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra doctor</code></h3>
+            <p>Executes automated checks across local SQLite store, cloud authentication connectivity, and permissions.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra doctor</code></pre>
+            </div>
+          </div>
+
+          <!-- validate -->
+          <div id="cmd-validate" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra validate</code></h3>
+            <p>Validates <code>platform.yaml</code> schema against Pydantic models and checks provider capability compatibility.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra validate</code></pre>
+            </div>
+          </div>
+
+          <!-- plan -->
+          <div id="cmd-plan" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra plan</code></h3>
+            <p>Calculates the topological execution DAG and previews diffs (<code>CREATE</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>UNCHANGED</code>).</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra plan
+devinfra plan --json</code></pre>
+            </div>
+          </div>
+
+          <!-- deploy -->
+          <div id="cmd-deploy" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra deploy</code></h3>
+            <p>Provisions cloud resources in topological order, differentially syncs assets, and commits state.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra deploy
+devinfra deploy --dry-run   <span class="token-com"># Simulate execution without cloud API mutations</span>
+devinfra deploy --force     <span class="token-com"># Auto-approve destructive changes in CI/CD</span></code></pre>
+            </div>
+          </div>
+
+          <!-- status -->
+          <div id="cmd-status" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra status</code></h3>
+            <p>Displays service deployment health, resource endpoints, and out-of-band cloud drift.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra status
+devinfra status --drift     <span class="token-com"># Scan cloud for out-of-band modifications</span></code></pre>
+            </div>
+          </div>
+
+          <!-- destroy -->
+          <div id="cmd-destroy" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra destroy</code></h3>
+            <p>Tears down all tracked cloud infrastructure in reverse topological order.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra destroy
+devinfra destroy --force    <span class="token-com"># Non-interactive confirmation for CI/CD</span></code></pre>
+            </div>
+          </div>
+
+          <!-- logs -->
+          <div id="cmd-logs" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra logs</code></h3>
+            <p>Streams live runtime service logs with real-time regex secret sanitization.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra logs --service api
+devinfra logs --service api --tail 50 --follow</code></pre>
+            </div>
+          </div>
+
+          <!-- costs -->
+          <div id="cmd-costs" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra costs</code></h3>
+            <p>Queries cloud billing metrics with tag filtering to display Actual, Estimated, and Projected billing.</p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra costs</code></pre>
+            </div>
+          </div>
+
+          <!-- dashboard -->
+          <div id="cmd-dashboard" class="doc-searchable" style="margin: 1.75rem 0;">
+            <h3><code>devinfra dashboard [options]</code></h3>
+            <p>
+              Starts the local-first FastAPI control plane and web console on <code>http://127.0.0.1:8765</code>. Provides real-time topology DAG visualization, normalized runtime telemetry, discrete-event workload simulation, and immutable audit logs without cloud console lock-in.
+            </p>
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>devinfra dashboard                  <span class="token-com"># Starts server at http://127.0.0.1:8765</span>
+devinfra dashboard --port 9000      <span class="token-com"># Custom port</span>
+devinfra dashboard --open           <span class="token-com"># Automatically open default browser</span>
+devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interfaces (e.g. inside containers)</span></code></pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">
+              See the full <a href="#ui-dashboard" style="color: var(--color-blue); font-weight: 500;">Local Web Console Guide &rarr;</a> below for walkthroughs of all dashboard views.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section: State Store Architecture -->
+        <section id="architecture-state" class="doc-searchable">
+          <h2>Authoritative Local State (state.db)</h2>
+          <p>
+            State is stored locally in an ACID-compliant SQLite database at <code>.platform/state.db</code>. It features advisory file locking, SHA-256 configuration hash validation, and automatic rollbacks.
+          </p>
+          <div class="callout tip">
+            <div class="callout-title">Secondary Cloud Tag Attribution</div>
+            <p style="margin-bottom: 0;">
+              All cloud resources are tagged with <code>platform:managed=true</code>, <code>platform:project=&lt;name&gt;</code>, and <code>platform:deployment-id=&lt;id&gt;</code>, enabling out-of-band drift discovery even across fresh developer machines.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section: Local Web Console / UI Dashboard Guide -->
+        <section id="ui-dashboard" class="doc-searchable">
+          <h2>Local Web Console &amp; UI Dashboard</h2>
+          <p>
+            <code>devinfra dashboard</code> launches an integrated web console powered by a local FastAPI service listening on <code>http://127.0.0.1:8765</code>. It provides full visual observability, interactive topology graphs, discrete-event cost simulations, and in-browser deployment controls—all running strictly on your local machine with zero external SaaS dependencies.
+          </p>
+
+          <div class="callout info" style="margin: 1.25rem 0;">
+            <div class="callout-title">Zero Credential Exfiltration</div>
+            <p style="margin-bottom: 0;">
+              The web console executes directly against your local SQLite database (<code>.platform/state.db</code>) and ambient in-memory credentials. No telemetry, account tokens, or infrastructure manifests are ever uploaded to third-party cloud servers.
+            </p>
+          </div>
+
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span style="background: rgba(37,99,235,0.1); color: var(--color-blue); font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 9999px;">Desktop Application</span>
+                <strong style="font-size: 0.95rem;">Prefer a standalone desktop installer?</strong>
+              </div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">
+                Download DevInfra Desktop v0.1.3 as a native package for Windows (.exe / .msi), Linux, or macOS with zero Python setup required.
+              </p>
+            </div>
+            <a href="downloads.html" class="btn btn-primary btn-sm" style="display: flex; align-items: center; gap: 0.4rem;">
+              <span>Download Desktop App</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+            </a>
+          </div>
+
+          <!-- Subsection: System Overview -->
+          <div id="dash-system-overview" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>1. System Overview &amp; Telemetry Health Gauges</h3>
+            <p>
+              The <strong>System Overview</strong> screen provides an instant health assessment of your active project, authoritative resource counts, month-to-date spend estimates, and normalized telemetry gauges.
+            </p>
+            <ul style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; padding-left: 1.25rem;">
+              <li><strong>Declared Services:</strong> Total number of services specified in <code>platform.yaml</code> (Active vs. Pending deployment).</li>
+              <li><strong>Authoritative Resources:</strong> Count of cloud primitives tracked in local SQLite with ACID snapshot verification.</li>
+              <li><strong>Month-to-Date Spend &amp; Projections:</strong> Live cost estimation filtered by managed resource tags.</li>
+              <li><strong>Deployment State:</strong> Current lifecycle status (e.g., <code>SUCCESS</code>, <code>5 RESOURCES APPLIED</code>).</li>
+              <li><strong>Telemetry Health Gauges:</strong> Normalized run-rate meters for <em>Average CPU Load</em>, <em>Memory Headroom Reserve</em>, <em>Request Ingress (~req/sec)</em>, and <em>HTTP 5xx Error Rate</em>.</li>
+            </ul>
+
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span>
+                  <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span>/overview</span>
+                </div>
+              </div>
+              <div class="browser-body">
+                <img src="assets/dashboard/dashboard-overview.jpg" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy">
+              </div>
+              <div class="browser-caption">
+                <span><strong>System Overview:</strong> Real-time control plane state, normalized run-rate gauges, and services summary.</span>
+                <span class="badge">Live Observability</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection: Services Catalog -->
+          <div id="dash-services-catalog" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>2. Services Catalog &amp; Cloud Primitives Mapping</h3>
+            <p>
+              The <strong>Services Catalog</strong> view breaks down every declared component of your stack (APIs, frontends, worker tasks, micro-endpoints) into high-visibility service cards.
+            </p>
+            <ul style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; padding-left: 1.25rem;">
+              <li><strong>Service Attributes:</strong> Displays source root directory, target runtime type, port bindings, and CDN edge status.</li>
+              <li><strong>Active Cloud Primitives:</strong> Displays exact mapped cloud resource identifiers with one-click copy to clipboard.</li>
+              <li><strong>Quick Actions:</strong> Stream real-time container/function logs directly with the <code>Stream Logs</code> button or jump directly to service-level metrics.</li>
+              <li><strong>State Filters:</strong> Quickly filter services by <code>ALL</code>, <code>ACTIVE</code>, <code>PENDING</code>, or <code>FAILED</code>.</li>
+            </ul>
+
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span>
+                  <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span>/services</span>
+                </div>
+              </div>
+              <div class="browser-body">
+                <img src="assets/dashboard/services-catalog.png" alt="Services Catalog View in devinfra Web Console" loading="lazy">
+              </div>
+              <div class="browser-caption">
+                <span><strong>Services Catalog:</strong> Granular inspection of declared services, source roots, and live cloud primitive mappings.</span>
+                <span class="badge">Resource Discovery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection: Infrastructure Topology DAG -->
+          <div id="dash-topology-dag" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>3. Interactive Infrastructure Topology (DAG)</h3>
+            <p>
+              The <strong>Topology DAG</strong> visualizes the execution flow and topological dependency hierarchy computed by the planning engine. Resources are automatically ordered across four architectural stages:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Layer Name</th>
+                    <th>Primitives Visualized</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>1</code></td>
+                    <td><strong>Application Intent</strong></td>
+                    <td>Declared service nodes (e.g., <code>api</code>, <code>frontend</code>, background workers)</td>
+                  </tr>
+                  <tr>
+                    <td><code>2</code></td>
+                    <td><strong>Ingress &amp; Edge</strong></td>
+                    <td>Global CDN distributions, edge caches, DNS records, origin access controls</td>
+                  </tr>
+                  <tr>
+                    <td><code>3</code></td>
+                    <td><strong>Compute &amp; Runtime</strong></td>
+                    <td>Serverless functions, container task definitions, HTTP API Gateways, load balancers</td>
+                  </tr>
+                  <tr>
+                    <td><code>4</code></td>
+                    <td><strong>Storage &amp; Primitives</strong></td>
+                    <td>Object storage buckets, IAM execution roles, policies, block storage volumes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span>
+                  <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span>/topology</span>
+                </div>
+              </div>
+              <div class="browser-body">
+                <img src="assets/dashboard/topology-dag.png" alt="Interactive Directed Acyclic Graph (DAG) in devinfra Web Console" loading="lazy">
+              </div>
+              <div class="browser-caption">
+                <span><strong>Topology DAG:</strong> Multi-stage Directed Acyclic Graph tracing dependencies from intent to cloud primitives.</span>
+                <span class="badge">Dependency Graph</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection: Performance & Traffic Telemetry -->
+          <div id="dash-telemetry" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>4. Performance &amp; Traffic Telemetry</h3>
+            <p>
+              Inspect normalized compute utilization, memory saturation, and throughput volume without switching back and forth to external cloud monitoring consoles.
+            </p>
+            <ul style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; padding-left: 1.25rem;">
+              <li><strong>Service Scope Filtering:</strong> Switch between <code>All Services</code> aggregate view or drill into individual services (<code>api</code>, <code>frontend</code>).</li>
+              <li><strong>Time Horizons:</strong> Toggle time-series windows across <code>15m</code>, <code>1h</code>, <code>6h</code>, <code>24h</code>, and <code>7d</code>.</li>
+              <li><strong>Utilization Threshold Alerts:</strong> Real-time threshold monitoring (e.g. CPU saturation target &lt; 80% with automated headroom warnings).</li>
+              <li><strong>Throughput Analytics:</strong> Real-time request volume graphs displaying average rate, peak throughput, and total requests.</li>
+            </ul>
+
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span>
+                  <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span>/metrics</span>
+                </div>
+              </div>
+              <div class="browser-body">
+                <img src="assets/dashboard/metrics-telemetry.jpg" alt="Performance and Traffic Telemetry with Normalized Graphs" loading="lazy">
+              </div>
+              <div class="browser-caption">
+                <span><strong>Performance Telemetry:</strong> CPU utilization profiles, memory headroom saturation, and request volume trends.</span>
+                <span class="badge">Telemetry</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection: Workload & Cost Simulation -->
+          <div id="dash-simulation" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>5. Workload &amp; Cost Simulation (Discrete-Event Scheduler)</h3>
+            <p>
+              One of <code>devinfra</code>'s most powerful capabilities is its built-in <strong>Discrete-Event Workload Simulator</strong>. It models queuing theory latency percentiles, dynamic autoscaler triggers, and runtime billing curves <em>before</em> you provision live infrastructure.
+            </p>
+
+            <div class="feature-grid" style="grid-template-columns: 1fr 1fr; margin: 1rem 0;">
+              <div class="feature-card">
+                <h4>Interactive Input Modeling</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; padding-left: 1.1rem; margin-top: 0.5rem;">
+                  <li><strong>Baseline Traffic (RPS):</strong> Interactive slider from 10 to 10,000+ requests/sec.</li>
+                  <li><strong>Traffic Curve Patterns:</strong> Test <code>Diurnal (Day/Night)</code> cycles, <code>Steady (Constant)</code> loads, or <code>Spike (Flash Crowd)</code> anomalies.</li>
+                  <li><strong>Simulation Horizon:</strong> Run discrete-event cycles from 24 hours up to 30 days (~1 billing cycle).</li>
+                  <li><strong>Trade-Off Evaluation:</strong> Compare serverless function costs vs. container service replicas vs. worker VMs.</li>
+                </ul>
+              </div>
+              <div class="feature-card">
+                <h4>Simulation Output Analytics</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; padding-left: 1.1rem; margin-top: 0.5rem;">
+                  <li><strong>Projected Dynamic Cost:</strong> Accurate monthly spend curves compared against idle baseline costs.</li>
+                  <li><strong>Simulated Requests &amp; Egress:</strong> Predicts total processed transactions and data transfer egress in gigabytes.</li>
+                  <li><strong>Latency Percentiles:</strong> Computes $p_{50}$, $p_{95}$, and $p_{99}$ response times per service tier.</li>
+                  <li><strong>Autoscaling Replicas &amp; Saturation:</strong> Predicts peak replica scale-out count and dropped request percentage.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span>
+                  <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span>/simulation</span>
+                </div>
+              </div>
+              <div class="browser-body">
+                <img src="assets/dashboard/workload-simulation.jpg" alt="Discrete-Event Workload & Cost Simulation Engine" loading="lazy">
+              </div>
+              <div class="browser-caption">
+                <span><strong>Workload &amp; Cost Simulation:</strong> Synthetic traffic modeling, latency percentile forecasting, and dynamic autoscaling curves.</span>
+                <span class="badge">Predictive Planning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection: Deployments & Audit History -->
+          <div id="dash-audit-history" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>6. Deployments &amp; Audit Trail</h3>
+            <p>
+              Every execution in <code>devinfra</code> is recorded immutably in the local SQLite audit ledger. The <strong>Deployments &amp; Audit History</strong> view allows developers to verify plan references, inspect executed primitives, and trace configuration hashes.
+            </p>
+            <ul style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; padding-left: 1.25rem;">
+              <li><strong>Status:</strong> Immediate verification of deployment outcome (<code>SUCCESS</code>, <code>FAILED</code>, or <code>ROLLED BACK</code>).</li>
+              <li><strong>Deployment ID:</strong> Unique tracking UUID for correlating state and telemetry.</li>
+              <li><strong>Plan Reference:</strong> Links directly to the calculated DAG diff that generated the operation.</li>
+              <li><strong>Applied Primitives:</strong> Exact count and inventory of cloud resources provisioned.</li>
+              <li><strong>Config Hash:</strong> Authoritative SHA-256 fingerprint of the <code>platform.yaml</code> manifest at execution time.</li>
+            </ul>
+
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span>
+                  <span>http://</span><span class="browser-address-host">127.0.0.1:8765</span><span>/audit</span>
+                </div>
+              </div>
+              <div class="browser-body">
+                <img src="assets/dashboard/audit-history.png" alt="Immutable Local Audit Trail in devinfra Web Console" loading="lazy">
+              </div>
+              <div class="browser-caption">
+                <span><strong>Deployments &amp; Audit History:</strong> Local ACID-verified audit ledger tracking every plan and apply operation.</span>
+                <span class="badge">Immutable Audit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection: In-Browser Operations & Hotkeys -->
+          <div id="dash-cloud-ops" class="doc-searchable" style="margin: 2.5rem 0 1.75rem;">
+            <h3>7. In-Browser Cloud Operations &amp; Hotkeys</h3>
+            <p>
+              The web console isn't just a read-only viewer—it allows developers to execute full control plane workflows with keyboard shortcuts:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Shortcut</th>
+                    <th>Action</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>Ctrl+P</code> / <code>^P</code></td>
+                    <td><strong>Plan Changes</strong></td>
+                    <td>Computes the topological DAG diff against local SQLite state without applying.</td>
+                  </tr>
+                  <tr>
+                    <td><code>Ctrl+D</code> / <code>^D</code></td>
+                    <td><strong>Deploy Live</strong></td>
+                    <td>Executes the planned DAG with exponential backoff retries and ACID state commit.</td>
+                  </tr>
+                  <tr>
+                    <td><code>Sync</code></td>
+                    <td><strong>Drift &amp; Doctor</strong></td>
+                    <td>Runs STS/identity checks, validates advisory state locks, and audits out-of-band drifts.</td>
+                  </tr>
+                  <tr>
+                    <td><code>Decommission</code></td>
+                    <td><strong>Teardown Stack</strong></td>
+                    <td>Presents confirmation safety gates before tearing down tracked cloud primitives.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Security & Redaction -->
+        <section id="security" class="doc-searchable">
+          <h2>Security &amp; Local Isolation</h2>
+          <p>
+            <code>devinfra</code> is designed from the ground up for strict security, air-gapped workflows, and zero credential leakage.
+          </p>
+          <div class="feature-grid" style="grid-template-columns: 1fr 1fr; margin-top: 1rem;">
+            <div class="feature-card">
+              <h4>In-Memory Ambient Auth</h4>
+              <p>Credentials loaded from environment variables or active sessions remain strictly in RAM. No tokens are written to disk or sent to external servers.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Real-Time Regex Secret Redaction</h4>
+              <p>All console streams, logs, and CLI outputs automatically mask high-entropy strings, authorization tokens, private keys, and passwords.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: FAQ & Diagnostics -->
+        <section id="faq" class="doc-searchable">
+          <h2>FAQ &amp; Diagnostics</h2>
+          <div style="margin: 1.25rem 0;">
+            <h4 style="margin-bottom: 0.35rem;">Q: Does the web dashboard require an internet connection?</h4>
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+              No. The dashboard runs entirely on <code>localhost (127.0.0.1:8765)</code>. It serves all assets locally and only connects to cloud APIs when you trigger operations like deployment or metrics synchronization.
+            </p>
+          </div>
+          <div style="margin: 1.25rem 0;">
+            <h4 style="margin-bottom: 0.35rem;">Q: Can I run the dashboard in Docker or on a remote VM?</h4>
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+              Yes. Use <code>devinfra dashboard --host 0.0.0.0 --port 8765</code> and forward the port over SSH (<code>ssh -L 8765:localhost:8765 user@host</code>) for encrypted remote access without exposing the port publicly.
+            </p>
+          </div>
+          <div style="margin: 1.25rem 0;">
+            <h4 style="margin-bottom: 0.35rem;">Q: How does the workload simulation predict costs accurately?</h4>
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+              The simulation engine models synthetic arrival curves (diurnal, steady, flash crowd) with discrete-event queueing models to calculate invocation counts, data egress, and container replica triggers based on published pricing vectors.
+            </p>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-wrapper" style="margin-bottom: 0.5rem;">
+            <a href="index.html" class="brand-logo">
+              <span>devinfra</span>
+            </a>
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="brand-tag brand-tag-link" title="Visit move2move.tech">by move2move ↗</a>
+          </div>
+          <p>
+            A product by <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">move2move</a>. Local-first developer infrastructure platform CLI over your own cloud accounts.
+          </p>
+          <div style="margin-top: 0.85rem;">
+            <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm footer-ext-btn">
+              <span>Visit move2move.tech</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="examples.html">Examples</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
+            <li><a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" style="color: var(--color-blue); font-weight: 500;">move2move.tech ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Commands</h4>
+          <ul>
+            <li><a href="#cmd-init">init</a></li>
+            <li><a href="#cmd-plan">plan</a></li>
+            <li><a href="#cmd-deploy">deploy</a></li>
+            <li><a href="#cmd-status">status</a></li>
+            <li><a href="#ui-dashboard">dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <ul>
+            <li><a href="#architecture-state">SQLite State</a></li>
+            <li><a href="#declarative-spec">platform.yaml</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 devinfra &bull; A <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">move2move</a> product (<a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">move2move.tech</a>). MIT License.</div>
+        <div>Install via <code>pip install devinfra</code> or <code>uv tool install devinfra</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Scroll to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+</html>
