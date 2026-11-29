@@ -7,7 +7,9 @@
   <title>devinfra — Local-First Developer Infrastructure Platform</title>
   <meta name="description"
     content="A local-first developer infrastructure platform. Plan, deploy, and observe full-stack apps directly on your own cloud.">
-  <script src="theme.js"></script>
+  <script>(() => { try { const t = localStorage.getItem('devinfra-theme'); document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } })();</script>
+  <script defer src="theme.js"></script>
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
@@ -113,9 +115,9 @@
           <!-- Hero Quick Install Snippet with pip & uv toggle -->
           <div class="hero-install-box">
             <div class="hero-install-header">
-              <div class="install-tool-pills" role="tablist" aria-label="Choose installer tool">
-                <button type="button" class="tool-pill active" data-pkg="pip">pip</button>
-                <button type="button" class="tool-pill" data-pkg="uv">uv (fast)</button>
+              <div class="install-tool-pills" role="group" aria-label="Choose installer tool">
+                <button type="button" class="tool-pill active" data-pkg="pip" aria-pressed="true">pip</button>
+                <button type="button" class="tool-pill" data-pkg="uv" aria-pressed="false">uv (fast)</button>
               </div>
               <span class="hero-install-note">One-click copy &bull; Python 3.11+</span>
             </div>
@@ -363,28 +365,28 @@
       </div>
 
       <!-- Dashboard Interactive Tab Navigation -->
-      <div class="dash-tabs-nav" role="tablist" aria-label="Dashboard views">
-        <button type="button" class="dash-tab-btn active" data-dash-tab="overview">
+      <div class="dash-tabs-nav" role="group" aria-label="Dashboard views">
+        <button type="button" class="dash-tab-btn active" data-dash-tab="overview" aria-pressed="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
           <span>System Overview</span>
         </button>
-        <button type="button" class="dash-tab-btn" data-dash-tab="topology">
+        <button type="button" class="dash-tab-btn" data-dash-tab="topology" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
           <span>Topology DAG</span>
         </button>
-        <button type="button" class="dash-tab-btn" data-dash-tab="simulation">
+        <button type="button" class="dash-tab-btn" data-dash-tab="simulation" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
           <span>Workload Simulation</span>
         </button>
-        <button type="button" class="dash-tab-btn" data-dash-tab="telemetry">
+        <button type="button" class="dash-tab-btn" data-dash-tab="telemetry" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
           <span>Traffic Telemetry</span>
         </button>
-        <button type="button" class="dash-tab-btn" data-dash-tab="services">
+        <button type="button" class="dash-tab-btn" data-dash-tab="services" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
           <span>Services Catalog</span>
         </button>
-        <button type="button" class="dash-tab-btn" data-dash-tab="audit">
+        <button type="button" class="dash-tab-btn" data-dash-tab="audit" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
           <span>Audit History</span>
         </button>
@@ -405,7 +407,7 @@
           <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted); margin-left: auto;">FastAPI &bull; Localhost Only</span>
         </div>
         <div class="browser-body">
-          <img id="dash-showcase-img" src="assets/dashboard/dashboard-overview.webp" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy">
+          <img id="dash-showcase-img" src="assets/dashboard/dashboard-overview.webp" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy" width="1714" height="918" decoding="async">
         </div>
         <div class="browser-caption">
           <div>
@@ -419,45 +421,45 @@
       <!-- Feature Highlight Cards for Dashboard -->
       <div class="dash-modules-grid reveal-stagger">
         <div class="dash-module-card">
-          <h4>
+          <h3>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             Zero Cloud Exfiltration
-          </h4>
+          </h3>
           <p>Runs entirely on your local machine at <code>127.0.0.1</code>. No tokens, manifests, or metrics are ever sent to hosted SaaS vendor backends.</p>
         </div>
         <div class="dash-module-card">
-          <h4>
+          <h3>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             Interactive Topology DAG
-          </h4>
+          </h3>
           <p>Visually inspect dependency trees across 4 distinct layers: Application Intent, Ingress &amp; Edge, Compute &amp; Runtime, and Storage Primitives.</p>
         </div>
         <div class="dash-module-card">
-          <h4>
+          <h3>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             Discrete-Event Simulator
-          </h4>
+          </h3>
           <p>Predict diurnal and flash-crowd latency percentiles (p50, p95, p99), autoscaling replica limits, and monthly cloud spend before deploying.</p>
         </div>
         <div class="dash-module-card">
-          <h4>
+          <h3>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
             Normalized Telemetry
-          </h4>
+          </h3>
           <p>Live health gauges and multi-service time-series graphs for CPU saturation, memory headroom reserves, and request volume trends.</p>
         </div>
         <div class="dash-module-card">
-          <h4>
+          <h3>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
             ACID Audit History
-          </h4>
+          </h3>
           <p>Every plan and deploy operation is permanently logged in local SQLite with plan references, applied primitives, and SHA-256 config hashes.</p>
         </div>
         <div class="dash-module-card">
-          <h4>
+          <h3>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             In-Browser Cloud Ops
-          </h4>
+          </h3>
           <p>Trigger <code>Plan Changes</code> (<code>Ctrl+P</code>), <code>Deploy Live</code> (<code>Ctrl+D</code>), or run pre-flight drift diagnostics right from your browser.</p>
         </div>
       </div>
@@ -504,22 +506,22 @@
       <div class="workflow-row">
         <div class="workflow-card active" data-step="0">
           <div class="workflow-num">STEP 01</div>
-          <h4>Declarative Intent</h4>
+          <h3>Declarative Intent</h3>
           <p>platform.yaml defines frontend, API, function, or worker components.</p>
         </div>
         <div class="workflow-card" data-step="1">
           <div class="workflow-num">STEP 02</div>
-          <h4>DAG Planning</h4>
+          <h3>DAG Planning</h3>
           <p>Calculates topological dependency diff against local SQLite state.</p>
         </div>
         <div class="workflow-card" data-step="2">
           <div class="workflow-num">STEP 03</div>
-          <h4>Cloud Execution</h4>
+          <h3>Cloud Execution</h3>
           <p>Provisions cloud resources with exponential backoff retries.</p>
         </div>
         <div class="workflow-card" data-step="3">
           <div class="workflow-num">STEP 04</div>
-          <h4>ACID State Commit</h4>
+          <h3>ACID State Commit</h3>
           <p>Records execution hash, sets cloud tags, and opens telemetry.</p>
         </div>
       </div>
@@ -536,7 +538,7 @@
       <div class="cta-banner">
         <div>
           <span class="cta-tag">Ready to deploy?</span>
-          <h3 class="cta-title">Deploy your first service in minutes</h3>
+          <h2 class="cta-title">Deploy your first service in minutes</h2>
           <p class="cta-desc">
             Install the CLI via <code>uv</code> or <code>pip</code> and run <code>devinfra init</code> inside your project directory.
           </p>
@@ -589,7 +591,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <ul>
             <li><a href="index.html">Overview</a></li>
             <li><a href="getting-started.html">Getting Started</a></li>
@@ -602,7 +604,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Commands</h4>
+          <h3>Commands</h3>
           <ul>
             <li><a href="docs.html#cmd-init">devinfra init</a></li>
             <li><a href="docs.html#cmd-plan">devinfra plan</a></li>
@@ -613,7 +615,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Targets</h4>
+          <h3>Targets</h3>
           <ul>
             <li><a href="examples.html#static-site">Static Sites &amp; CDN</a></li>
             <li><a href="examples.html#fastapi-app">Container Services</a></li>
@@ -639,7 +641,12 @@
     </svg>
   </button>
 
-  <script src="main.js"></script>
+  <script defer src="main.js"></script>
+  <!-- Vercel Web Analytics: served by Vercel after Analytics is enabled. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
 </html>

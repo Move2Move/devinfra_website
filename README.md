@@ -138,6 +138,18 @@ The large desktop installers are excluded from Git and are linked from the GitHu
 
 The DevInfra control plane runs locally on users' machines; it is not hosted by this website deployment.
 
+## Web Analytics
+
+All five HTML pages include Vercel's plain HTML Web Analytics integration. No npm package or build step is required.
+
+1. Open the Vercel project and enable **Analytics** if it is not already enabled.
+2. Deploy these changes after enabling Analytics.
+3. Visit the deployed site and navigate between pages, then check the project's Analytics dashboard for page views.
+
+Vercel serves `/_vercel/insights/script.js` on the deployment; this endpoint is unavailable when opening the HTML locally. If the deployed script returns 404, confirm Analytics is enabled and redeploy. Content blockers can prevent analytics requests.
+
+See the [Vercel Web Analytics guide](https://vercel.com/docs/analytics/quickstart) for setup details.
+
 ## Maintaining a release
 
 1. Upload the installer binaries to a publicly accessible GitHub Release.

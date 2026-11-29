@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download DevInfra Desktop — Local-First Cloud Control Plane</title>
   <meta name="description" content="Download DevInfra Desktop application for Windows, Linux, and macOS. Standalone 1-click .exe installer, enterprise WiX .msi, and portable packages with local SQLite state.">
-  <script src="theme.js"></script>
+  <script>(() => { try { const t = localStorage.getItem('devinfra-theme'); document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } })();</script>
+  <script defer src="theme.js"></script>
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
 </head>
@@ -785,6 +787,11 @@ open /Applications/DevInfra.app</code></pre>
     </svg>
   </button>
 
-  <script src="main.js"></script>
+  <script defer src="main.js"></script>
+  <!-- Vercel Web Analytics: served by Vercel after Analytics is enabled. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

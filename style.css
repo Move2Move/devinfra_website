@@ -3,7 +3,9 @@
    Aesthetic: Clean, high-contrast, technical minimalist (Linear/Geist inspired)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Local variable fonts avoid a third-party CSS request on the render path. */
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('assets/fonts/geist-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('assets/fonts/geist-mono-latin.woff2') format('woff2'); }
 
 /* --- Design Tokens --- */
 :root {
@@ -26,12 +28,12 @@
   /* High Contrast Typography */
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #64748b;
   --text-inverse: #ffffff;
 
   /* Functional Accents (Strict Single Palette Discipline) */
   --accent-brand: #0f172a;
-  --accent-gold: #c7af34;
+  --accent-gold: #806000;
   --accent-gold-soft: #fff8e6;
   --accent-gold-border: #e8cf91;
   --accent-on-gold: #17130a;
@@ -1267,7 +1269,7 @@ code, pre {
   color: var(--accent-blue);
 }
 
-.workflow-card h4 {
+.workflow-card h3, .workflow-card h4 {
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
@@ -1556,7 +1558,7 @@ code, pre {
 .token-key { color: #38bdf8; }
 .token-str { color: #86efac; }
 .token-num { color: #fde047; }
-.token-com { color: #64748b; font-style: italic; }
+.token-com { color: #94a3b8; font-style: italic; }
 .token-fn { color: #c084fc; }
 
 /* Light Code Box Variant (for documentation snippets) */
@@ -1863,7 +1865,7 @@ tr:last-child td {
   max-width: 300px;
 }
 
-.footer-col h4 {
+.footer-col h3, .footer-col h4 {
   font-size: 0.75rem;
   font-family: var(--font-mono);
   font-weight: 600;
@@ -2074,7 +2076,7 @@ tr:last-child td {
   box-shadow: var(--shadow-sm);
 }
 
-.dash-module-card h4 {
+.dash-module-card h3, .dash-module-card h4 {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -2346,7 +2348,7 @@ tr:last-child td {
   .nav-actions .pip-install-box { display: none; }
   .nav-actions .btn { display: none; }
   .hero-title { font-size: 2.15rem; }
-  .feature-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workflow-row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
@@ -2619,3 +2621,76 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .desktop-checksums { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; color: var(--text-secondary); font-size: 0.7rem; }
 @media (max-width: 800px) { .desktop-showcase { grid-template-columns: 1fr; } }
 @media (max-width: 380px) { .desktop-package-name { font-size: 0.7rem; } .desktop-package-size { font-size: 0.6rem; } }
+
+/* Readable low-emphasis terminal text and flexible intrinsic image sizing. */
+.terminal-dim, .terminal-statusbar { color: #94a3b8; }
+.docs-content img, #dash-showcase-img { height: auto; }
+
+/* Documentation on tablets and phones. */
+.docs-outline-toggle { display: none; }
+.docs-principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+@media (max-width: 1024px) {
+  .docs-layout { gap: 1rem; padding: 1rem 0 3rem; }
+  .docs-outline-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    position: sticky; top: 73px; z-index: 40; width: 100%; min-height: 48px;
+    padding: 0.65rem 0.85rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    background: var(--bg-primary); color: var(--text-primary); text-align: left;
+    font: 600 0.8rem var(--font-sans); cursor: pointer;
+  }
+  .docs-current-section { color: var(--accent-gold); font-weight: 400; margin-left: 0.6rem; }
+  .docs-outline-chevron { font-size: 1.2rem; }
+  .docs-outline-toggle[aria-expanded="true"] .docs-outline-chevron { transform: rotate(180deg); }
+  .docs-sidebar.mobile-open {
+    display: block; position: sticky; top: 127px; z-index: 39;
+    height: auto; max-height: min(60dvh, 500px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    background: var(--bg-primary); box-shadow: var(--shadow-md);
+  }
+  .docs-search-input { min-height: 44px; font-size: 16px; }
+  .docs-nav-item a { min-height: 44px; display: flex; align-items: center; padding: 0.65rem; }
+  .docs-content [id] { scroll-margin-top: 160px; }
+  .docs-content { overflow-wrap: anywhere; }
+  .docs-content h1 { font-size: clamp(1.8rem, 5vw, 2.25rem); line-height: 1.2; }
+  .docs-content h2 { font-size: 1.3rem; line-height: 1.35; }
+  .docs-content h3 { font-size: 1.05rem; }
+  .docs-content .table-wrap { max-width: 100%; overscroll-behavior-x: contain; }
+  .docs-content table { min-width: 560px; }
+  .docs-content pre { max-width: 100%; white-space: pre; overflow-wrap: normal; }
+}
+@media (max-width: 640px) {
+  .container:has(.docs-layout) { padding-left: 1rem; padding-right: 1rem; }
+  .docs-principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .docs-content .feature-card { padding: 1.25rem; }
+  .docs-content .code-box pre { font-size: 0.75rem; padding: 0.85rem; }
+  .docs-content .copy-btn { min-height: 40px; padding: 0.4rem 0.65rem; }
+  .docs-content .code-header { gap: 0.5rem; }
+  .docs-content .callout { padding: 1rem; }
+  .docs-content .browser-topbar { gap: 0.4rem; padding: 0.65rem; }
+  .docs-content .browser-address { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .navbar .nav-actions { gap: 0.35rem; }
+  .navbar .brand-tag { display: none; }
+  .mobile-menu-btn { width: 40px; height: 40px; }
+  .docs-outline-toggle > span:first-child { min-width: 0; }
+  .docs-current-section { display: block; margin: 0.15rem 0 0; font-size: 0.7rem; }
+}
+
+/* Dashboard highlights: two equal columns on mobile, with no clipped cards. */
+@media (max-width: 640px) {
+  .dash-modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+  .dash-module-card { min-width: 0; padding: 1rem 0.8rem; overflow-wrap: anywhere; }
+  .dash-module-card h3, .dash-module-card h4 { font-size: 0.8rem; line-height: 1.4; align-items: flex-start; }
+  .dash-module-card h3 svg, .dash-module-card h4 svg { flex-shrink: 0; width: 14px; height: 14px; margin-top: 0.15rem; }
+  .dash-module-card p { font-size: 0.75rem; line-height: 1.6; }
+}
+
+/* Compact feature cards keep the same two-column rhythm on phones. */
+@media (max-width: 640px) {
+  .feature-grid { gap: 0.75rem; }
+  .feature-grid > .feature-card { min-width: 0; padding: 1rem 0.8rem; overflow-wrap: anywhere; }
+  .feature-card h3, .docs-content .feature-card h3 { font-size: 0.85rem; line-height: 1.4; margin-top: 0; }
+  .feature-card p, .docs-content .feature-card p { font-size: 0.75rem; line-height: 1.6; margin-bottom: 0.75rem; }
+  .feature-card .card-icon { width: 2rem; height: 2rem; margin-bottom: 0.75rem; }
+  .feature-card .card-badges { gap: 0.3rem; }
+  .feature-card .badge { font-size: 0.6rem; padding: 0.2rem 0.35rem; white-space: normal; }
+}

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Documentation — devinfra CLI</title>
   <meta name="description" content="Complete documentation and CLI reference for devinfra, including platform.yaml specification, all 15 commands, and local SQLite state store architecture.">
-  <script src="theme.js"></script>
+  <script>(() => { try { const t = localStorage.getItem('devinfra-theme'); document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } })();</script>
+  <script defer src="theme.js"></script>
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
 </head>
@@ -60,11 +62,13 @@
   <div class="container">
     <div class="docs-layout">
 
+      <button type="button" class="docs-outline-toggle" aria-expanded="false" aria-controls="docs-outline"><span>On this page <span class="docs-current-section">Core Architecture</span></span><span class="docs-outline-chevron" aria-hidden="true">⌄</span></button>
+
       <!-- Sticky Sidebar -->
-      <aside class="docs-sidebar">
+      <aside class="docs-sidebar" id="docs-outline" aria-label="Documentation sections">
         <div class="docs-search-wrap">
           <svg class="docs-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="doc-search" class="docs-search-input" placeholder="Search commands, specs...">
+          <input type="text" id="doc-search" class="docs-search-input" aria-label="Search documentation" placeholder="Search commands, specs...">
         </div>
 
         <div class="docs-nav-group">
@@ -130,9 +134,9 @@
             Everything you need to configure, plan, and deploy cloud infrastructure with <code>devinfra</code> CLI.
           </p>
           <div class="pip-install-box" style="margin-top: 1rem; width: fit-content;" data-active="pip">
-            <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
-              <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install">pip</button>
-              <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install">uv</button>
+            <div class="install-tool-mini" role="group" aria-label="Installer choice">
+              <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install" aria-pressed="true">pip</button>
+              <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install" aria-pressed="false">uv</button>
             </div>
             <span style="color: var(--text-muted);">$</span>
             <span class="pip-command-text">pip install devinfra</span>
@@ -148,7 +152,7 @@
           <p>
             <code>devinfra</code> provides a local-first control plane engine for cloud orchestration with four core guarantees:
           </p>
-          <div class="feature-grid" style="grid-template-columns: 1fr 1fr; margin-top: 1rem;">
+          <div class="feature-grid docs-principles-grid">
             <div class="feature-card">
               <h3>1. Zero Credential Exfiltration</h3>
               <p>Your cloud tokens, credentials, and state databases never leave your local machine or CI runner.</p>
@@ -502,7 +506,7 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
                 </div>
               </div>
               <div class="browser-body">
-                <img src="assets/dashboard/dashboard-overview.webp" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy">
+                <img src="assets/dashboard/dashboard-overview.webp" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy" width="1714" height="918" decoding="async">
               </div>
               <div class="browser-caption">
                 <span><strong>System Overview:</strong> Real-time control plane state, normalized run-rate gauges, and services summary.</span>
@@ -537,7 +541,7 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
                 </div>
               </div>
               <div class="browser-body">
-                <img src="assets/dashboard/services-catalog.webp" alt="Services Catalog View in devinfra Web Console" loading="lazy">
+                <img src="assets/dashboard/services-catalog.webp" alt="Services Catalog View in devinfra Web Console" loading="lazy" width="1821" height="864" decoding="async">
               </div>
               <div class="browser-caption">
                 <span><strong>Services Catalog:</strong> Granular inspection of declared services, source roots, and live cloud primitive mappings.</span>
@@ -599,7 +603,7 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
                 </div>
               </div>
               <div class="browser-body">
-                <img src="assets/dashboard/topology-dag.webp" alt="Interactive Directed Acyclic Graph (DAG) in devinfra Web Console" loading="lazy">
+                <img src="assets/dashboard/topology-dag.webp" alt="Interactive Directed Acyclic Graph (DAG) in devinfra Web Console" loading="lazy" width="1620" height="971" decoding="async">
               </div>
               <div class="browser-caption">
                 <span><strong>Topology DAG:</strong> Multi-stage Directed Acyclic Graph tracing dependencies from intent to cloud primitives.</span>
@@ -634,7 +638,7 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
                 </div>
               </div>
               <div class="browser-body">
-                <img src="assets/dashboard/metrics-telemetry.webp" alt="Performance and Traffic Telemetry with Normalized Graphs" loading="lazy">
+                <img src="assets/dashboard/metrics-telemetry.webp" alt="Performance and Traffic Telemetry with Normalized Graphs" loading="lazy" width="1614" height="974" decoding="async">
               </div>
               <div class="browser-caption">
                 <span><strong>Performance Telemetry:</strong> CPU utilization profiles, memory headroom saturation, and request volume trends.</span>
@@ -684,7 +688,7 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
                 </div>
               </div>
               <div class="browser-body">
-                <img src="assets/dashboard/workload-simulation.webp" alt="Discrete-Event Workload & Cost Simulation Engine" loading="lazy">
+                <img src="assets/dashboard/workload-simulation.webp" alt="Discrete-Event Workload & Cost Simulation Engine" loading="lazy" width="1600" height="983" decoding="async">
               </div>
               <div class="browser-caption">
                 <span><strong>Workload &amp; Cost Simulation:</strong> Synthetic traffic modeling, latency percentile forecasting, and dynamic autoscaling curves.</span>
@@ -720,7 +724,7 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
                 </div>
               </div>
               <div class="browser-body">
-                <img src="assets/dashboard/audit-history.webp" alt="Immutable Local Audit Trail in devinfra Web Console" loading="lazy">
+                <img src="assets/dashboard/audit-history.webp" alt="Immutable Local Audit Trail in devinfra Web Console" loading="lazy" width="1882" height="836" decoding="async">
               </div>
               <div class="browser-caption">
                 <span><strong>Deployments &amp; Audit History:</strong> Local ACID-verified audit ledger tracking every plan and apply operation.</span>
@@ -880,6 +884,11 @@ devinfra dashboard --host 0.0.0.0   <span class="token-com"># Bind to all interf
     </svg>
   </button>
 
-  <script src="main.js"></script>
+  <script defer src="main.js"></script>
+  <!-- Vercel Web Analytics: served by Vercel after Analytics is enabled. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

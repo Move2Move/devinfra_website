@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDownloadsDetection();
   initTabs();
   initDocSearch();
+  initDocsOutline();
   initDocsScrollSpy();
   initMobileMenu();
   initScrollTransitions();
@@ -32,6 +33,7 @@ function initInstallManager() {
     // Update all toggle buttons on the page
     document.querySelectorAll('[data-pkg]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-pkg') === pkg);
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-pkg') === pkg));
     });
 
     // Update navbar/drawer command text
@@ -397,12 +399,14 @@ function initDashboardShowcase() {
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const tabKey = btn.getAttribute('data-dash-tab');
+      tabBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       const data = DASHBOARD_TABS_DATA[tabKey];
       if (!data) return;
 
-      tabBtns.forEach(b => b.classList.remove('active'));
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
 
+      btn.setAttribute('aria-pressed', 'true');
       imgElem.style.opacity = '0.35';
       setTimeout(() => {
         imgElem.src = data.src;
@@ -533,7 +537,9 @@ function initDocsScrollSpy() {
   function update() {
     pending = false;
     const visible = items.filter(item => item.target.getClientRects().length);
-    const readingLine = (document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0) + 32;
+    const headerBottom = document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0;
+    const outlineBottom = document.querySelector('.docs-outline-toggle')?.getBoundingClientRect().bottom || 0;
+    const readingLine = Math.max(headerBottom + 32, outlineBottom + 32);
     let active = visible[0] || null;
     for (const item of visible) {
       if (item.target.getBoundingClientRect().top <= readingLine + 2) active = item;
@@ -541,6 +547,8 @@ function initDocsScrollSpy() {
     }
     if (active === current) return;
     current = active;
+    const currentLabel = document.querySelector('.docs-current-section');
+    if (currentLabel) currentLabel.textContent = active?.link.textContent || 'Contents';
     items.forEach(({ link }) => {
       const selected = link === active?.link;
       link.classList.toggle('active', selected);
@@ -697,4 +705,26 @@ function initScrollTransitions() {
 
   // Run once on load to initialize states
   handleScroll();
+}
+
+/* Mobile documentation contents, using the same outline and search as desktop. */
+function initDocsOutline() {
+  const button = document.querySelector('.docs-outline-toggle');
+  const sidebar = document.querySelector('.docs-sidebar');
+  if (!button || !sidebar) return;
+  const setOpen = open => {
+    button.setAttribute('aria-expanded', String(open));
+    sidebar.classList.toggle('mobile-open', open);
+  };
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  sidebar.addEventListener('click', event => {
+    if (event.target.closest('a') && matchMedia('(max-width: 1024px)').matches) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  matchMedia('(max-width: 1024px)').addEventListener('change', () => setOpen(false));
 }
