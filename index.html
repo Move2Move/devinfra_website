@@ -7,6 +7,7 @@
   <title>devinfra — Local-First Developer Infrastructure Platform</title>
   <meta name="description"
     content="A local-first developer infrastructure platform. Plan, deploy, and observe full-stack apps directly on your own cloud.">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f172a'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
@@ -30,27 +31,16 @@
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link active" aria-current="page">Overview</a></li>
           <li><a href="getting-started.html" class="nav-link">Getting Started</a></li>
-          <li><a href="docs.html" class="nav-link">Documentation</a></li>
+          <li><a href="docs.html" class="nav-link">Docs</a></li>
           <li><a href="examples.html" class="nav-link">Examples</a></li>
           <li><a href="downloads.html" class="nav-link">Downloads</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <div class="pip-install-box" data-active="pip">
-          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
-            <button type="button" class="tool-mini-btn active" data-pkg="pip" title="pip install">pip</button>
-            <button type="button" class="tool-mini-btn" data-pkg="uv" title="uv tool install">uv</button>
-          </div>
-          <span style="color: var(--text-muted);">$</span>
-          <span class="pip-command-text">pip install devinfra</span>
-          <button class="pip-copy-btn" title="Copy install command" aria-label="Copy install command">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </button>
-        </div>
+        <a href="https://github.com/Move2Move/devinfra_website" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="View DevInfra repository on GitHub (opens in a new tab)" title="View on GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 6.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.769.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z"/></svg></a>
+        <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,72a56,56,0,1,0,56,56A56.06,56.06,0,0,0,128,72Zm0,96a40,40,0,1,1,40-40A40,40,0,0,1,128,168ZM120,32V16a8,8,0,0,1,16,0V32a8,8,0,0,1-16,0Zm0,208V224a8,8,0,0,1,16,0v16a8,8,0,0,1-16,0ZM240,136H224a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16ZM40,128a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H32A8,8,0,0,1,40,128ZM54.34,65.66,43.03,54.34A8,8,0,0,1,54.34,43.03L65.66,54.34A8,8,0,0,1,54.34,65.66ZM212.97,201.66a8,8,0,0,1-11.31,11.31l-11.32-11.31a8,8,0,0,1,11.32-11.32ZM190.34,65.66a8,8,0,0,1,0-11.32l11.32-11.31a8,8,0,0,1,11.31,11.31L201.66,65.66A8,8,0,0,1,190.34,65.66ZM65.66,190.34a8,8,0,0,1,0,11.32L54.34,212.97a8,8,0,0,1-11.31-11.31l11.31-11.32A8,8,0,0,1,65.66,190.34Z"/></svg></button>
+
         <a href="getting-started.html" class="btn btn-primary btn-sm">Get Started</a>
         <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -64,25 +54,10 @@
 
     <!-- Mobile Drawer Dropdown -->
     <div class="mobile-drawer">
-      <div class="pip-install-box" style="width: 100%; justify-content: space-between;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <div class="install-tool-mini" role="tablist" aria-label="Installer choice">
-            <button type="button" class="tool-mini-btn active" data-pkg="pip">pip</button>
-            <button type="button" class="tool-mini-btn" data-pkg="uv">uv</button>
-          </div>
-          <span style="color: var(--text-muted);">$</span>
-          <span class="pip-command-text">pip install devinfra</span>
-        </div>
-        <button class="pip-copy-btn" title="Copy command" aria-label="Copy command">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-        </button>
-      </div>
+
       <a href="index.html" class="nav-link active" aria-current="page">Overview</a>
       <a href="getting-started.html" class="nav-link">Getting Started</a>
-      <a href="docs.html" class="nav-link">Documentation</a>
+      <a href="docs.html" class="nav-link">Docs</a>
       <a href="examples.html" class="nav-link">Examples</a>
       <a href="downloads.html" class="nav-link">Downloads</a>
       <a href="https://move2move.tech" target="_blank" rel="noopener noreferrer" class="nav-link"
@@ -430,7 +405,7 @@
           <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted); margin-left: auto;">FastAPI &bull; Localhost Only</span>
         </div>
         <div class="browser-body">
-          <img id="dash-showcase-img" src="assets/dashboard/dashboard-overview.jpg" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy">
+          <img id="dash-showcase-img" src="assets/dashboard/dashboard-overview.webp" alt="System Overview Dashboard with Health Gauges and Services Portfolio" loading="lazy">
         </div>
         <div class="browser-caption">
           <div>
@@ -489,54 +464,29 @@
     </section>
 
     <!-- DevInfra Desktop Application Showcase Section -->
-    <section id="desktop-app" class="container reveal" style="padding: 1.5rem 1.5rem 3.5rem;">
-      <div style="background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.5rem 2rem; position: relative; overflow: hidden; box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.08);">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem;">
-          <div style="max-width: 620px;">
-            <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.775rem; font-weight: 600; color: var(--text-primary); margin-bottom: 1rem;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-              <span>DevInfra Desktop Application &bull; v0.1.3 Stable</span>
-            </div>
-            <h2 style="font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.75rem; color: var(--text-primary);">
-              Your local control plane in a dedicated desktop app
-            </h2>
-            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
-              Prefer a standalone native application over the terminal? DevInfra Desktop embeds the entire local control plane, interactive DAG topology viewer, discrete-event simulator, and SQLite state manager directly onto your workstation.
-            </p>
-
-            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
-              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" class="btn btn-primary" download style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Download for Windows (.exe)</span>
-                <span style="font-size: 0.75rem; opacity: 0.8;">(182 MB)</span>
-              </a>
-              <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" class="btn btn-outline" download style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                <span>Windows MSI (186 MB)</span>
-              </a>
-              <a href="downloads.html" class="btn btn-outline">
-                <span>All Platforms (Mac, Linux) &rarr;</span>
-              </a>
-            </div>
-          </div>
-
-          <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; min-width: 270px; box-shadow: var(--shadow-sm);">
-            <div style="font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 0.75rem;">
-              Direct Downloads
-            </div>
-            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Windows User Installer (.exe, 182.1 MB)</a></li>
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Windows System Installer (.msi, 186.0 MB)</a></li>
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-win32-x64-0.1.3.zip" download style="color: var(--text-secondary); text-decoration: none;">&bull; Windows Portable Standalone (.zip, 185.8 MB)</a></li>
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/devinfra_0.1.3_amd64.deb" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Debian / Ubuntu Package (.deb, 152.3 MB)</a></li>
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-0.1.3.AppImage" download style="color: var(--color-blue); text-decoration: none; font-weight: 500;">&bull; Universal Linux AppImage (.AppImage, 152.2 MB)</a></li>
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-linux-x64-0.1.3.tar.gz" download style="color: var(--text-secondary); text-decoration: none;">&bull; Generic Linux Tarball (.tar.gz, 152.3 MB)</a></li>
-              <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-darwin-x64-0.1.3.zip" download style="color: var(--text-secondary); text-decoration: none;">&bull; macOS Universal Bundle (.zip, 154.3 MB)</a></li>
-              <li style="border-top: 1px solid var(--border-color); padding-top: 0.5rem; margin-top: 0.25rem;">
-                <a href="downloads.html#checksums" style="color: var(--text-muted); font-size: 0.75rem;">View SHA-256 Checksums &amp; Instructions &rarr;</a>
-              </li>
-            </ul>
-          </div>
+    <section id="desktop-app" class="container reveal desktop-section" aria-labelledby="desktop-title">
+      <div class="desktop-showcase">
+        <div class="desktop-intro">
+          <span class="desktop-release"><span class="desktop-release-dot" aria-hidden="true"></span>Desktop app <span>v0.1.3 · Stable</span></span>
+          <h2 id="desktop-title">Your infrastructure.<br>At home on your desktop.</h2>
+          <p>Plan deployments, explore your topology, and monitor your services in one dedicated app. Your control plane and SQLite state stay on your machine.</p>
+          <ul class="desktop-highlights" aria-label="Desktop features"><li>Local control plane</li><li>Live topology</li><li>Workload simulation</li></ul>
+          <a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" class="btn desktop-primary" download>Download for Windows <span aria-hidden="true">↓</span></a>
+          <p class="desktop-download-note">Windows x64 · EXE installer · 182.1 MB</p>
+          <div class="desktop-more"><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" download>Enterprise MSI</a><span aria-hidden="true">/</span><a href="downloads.html">All platforms <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="desktop-packages">
+          <div class="desktop-packages-heading"><h3>Choose your package</h3><span>v0.1.3</span></div>
+          <ul>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.exe" download><span class="desktop-package-name">Windows installer<span class="desktop-package-format">EXE</span></span><span class="desktop-package-size">182.1 MB<span aria-hidden="true"> ↗</span></span></a></li>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfraSetup.msi" download><span class="desktop-package-name">Windows system installer<span class="desktop-package-format">MSI</span></span><span class="desktop-package-size">186.0 MB<span aria-hidden="true"> ↗</span></span></a></li>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-win32-x64-0.1.3.zip" download><span class="desktop-package-name">Windows portable<span class="desktop-package-format">ZIP</span></span><span class="desktop-package-size">185.8 MB<span aria-hidden="true"> ↗</span></span></a></li>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/devinfra_0.1.3_amd64.deb" download><span class="desktop-package-name">Debian / Ubuntu<span class="desktop-package-format">DEB</span></span><span class="desktop-package-size">152.3 MB<span aria-hidden="true"> ↗</span></span></a></li>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-0.1.3.AppImage" download><span class="desktop-package-name">Linux universal<span class="desktop-package-format">AppImage</span></span><span class="desktop-package-size">152.2 MB<span aria-hidden="true"> ↗</span></span></a></li>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-linux-x64-0.1.3.tar.gz" download><span class="desktop-package-name">Linux portable<span class="desktop-package-format">TAR.GZ</span></span><span class="desktop-package-size">152.3 MB<span aria-hidden="true"> ↗</span></span></a></li>
+            <li><a href="https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-darwin-x64-0.1.3.zip" download><span class="desktop-package-name">macOS Intel / Rosetta 2<span class="desktop-package-format">ZIP</span></span><span class="desktop-package-size">154.3 MB<span aria-hidden="true"> ↗</span></span></a></li>
+          </ul>
+          <a class="desktop-checksums" href="downloads.html#checksums">Checksums &amp; installation guides <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

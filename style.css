@@ -7,6 +7,7 @@
 
 /* --- Design Tokens --- */
 :root {
+  color-scheme: light;
   /* Surface Colors */
   --bg-primary: #ffffff;
   --bg-secondary: #f8fafc;
@@ -19,7 +20,7 @@
   /* Hairline Borders */
   --border-color: #e2e8f0;
   --border-subtle: #edf2f7;
-  --border-focus: #0f172a;
+  --border-focus: var(--accent-gold);
   --border-card-hover: #cbd5e1;
 
   /* High Contrast Typography */
@@ -30,11 +31,15 @@
 
   /* Functional Accents (Strict Single Palette Discipline) */
   --accent-brand: #0f172a;
-  --accent-blue: #2563eb;
-  --color-blue: #2563eb;
+  --accent-gold: #c7af34;
+  --accent-gold-soft: #fff8e6;
+  --accent-gold-border: #e8cf91;
+  --accent-on-gold: #17130a;
+  --accent-blue: var(--accent-gold);
+  --color-blue: var(--accent-gold);
   --accent-teal: #0d9488;
   --accent-emerald: #059669;
-  --accent-amber: #d97706;
+  --accent-amber: #c7af34;
 
   /* Shadows (Minimal, crisp) */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -291,7 +296,7 @@ code, pre {
   top: 64px;
   left: 0;
   right: 0;
-  background: #ffffff;
+  background: var(--bg-card);
   border-bottom: 1px solid var(--border-color);
   padding: 1.25rem 1.5rem 1.75rem;
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
@@ -371,12 +376,12 @@ code, pre {
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
+  background: var(--bg-tertiary);
   color: var(--text-primary);
 }
 
 .btn-outline {
-  background: #ffffff;
+  background: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
 }
@@ -421,7 +426,7 @@ code, pre {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-secondary);
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   padding: 0.28rem 0.75rem;
   border-radius: var(--radius-pill);
@@ -562,7 +567,7 @@ code, pre {
 }
 
 .tool-pill.active {
-  background: #ffffff;
+  background: var(--bg-card);
   color: var(--text-primary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
@@ -576,7 +581,7 @@ code, pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 0.45rem 0.75rem;
@@ -669,7 +674,7 @@ code, pre {
 }
 
 .tool-mini-btn.active {
-  background: #ffffff;
+  background: var(--bg-card);
   color: var(--text-primary);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
@@ -1049,7 +1054,7 @@ code, pre {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-sm);
@@ -1195,7 +1200,7 @@ code, pre {
 }
 
 .feature-card:hover .badge {
-  background: #ffffff;
+  background: var(--bg-card);
   border-color: var(--border-card-hover);
   color: var(--text-primary);
 }
@@ -1307,7 +1312,7 @@ code, pre {
   font-size: 0.72rem;
   font-family: var(--font-mono);
   font-weight: 600;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-sm);
@@ -1384,7 +1389,7 @@ code, pre {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 0.45rem 0.85rem;
@@ -1556,7 +1561,7 @@ code, pre {
 
 /* Light Code Box Variant (for documentation snippets) */
 .code-box.light {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
 }
 
@@ -1962,7 +1967,7 @@ tr:last-child td {
 
 .browser-address {
   flex: 1;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 0.25rem 0.75rem;
@@ -1998,7 +2003,7 @@ tr:last-child td {
 
 .browser-caption {
   padding: 0.85rem 1.25rem;
-  background: #ffffff;
+  background: var(--bg-card);
   border-top: 1px solid var(--border-color);
   font-size: 0.825rem;
   color: var(--text-secondary);
@@ -2038,7 +2043,7 @@ tr:last-child td {
 .dash-tab-btn:hover {
   color: var(--text-primary);
   border-color: var(--text-primary);
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .dash-tab-btn.active {
@@ -2196,7 +2201,7 @@ tr:last-child td {
 }
 
 .download-file-item:hover {
-  background: #ffffff;
+  background: var(--bg-card);
   border-color: var(--color-blue);
   box-shadow: var(--shadow-sm);
   transform: translateX(2px);
@@ -2354,3 +2359,263 @@ tr:last-child td {
   .terminal-statusbar { font-size: 0.625rem; padding: 0.35rem 0.85rem; }
 }
 
+
+/* --- Theme preference and navigation control --- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --bg-card: #111111;
+  --bg-card-hover: #171717;
+  --bg-code-light: #111111;
+  --border-color: #222222;
+  --border-subtle: #1c1c1c;
+  --border-focus: var(--accent-gold);
+  --border-card-hover: #444444;
+  --text-primary: #ededed;
+  --text-secondary: #a3a3a3;
+  --text-muted: #888888;
+  --text-inverse: #0a0a0a;
+  --accent-brand: #ededed;
+  --accent-gold: #fbbf24;
+  --accent-gold-soft: #241d0f;
+  --accent-gold-border: #594619;
+  --accent-on-gold: #17130a;
+  --accent-blue: var(--accent-gold);
+  --color-blue: var(--accent-gold);
+  --accent-teal: #5eead4;
+  --accent-emerald: #6ee7b7;
+  --accent-amber: #fbbf24;
+}
+.theme-toggle {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: 500 0.75rem var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-toggle:hover { background: var(--bg-tertiary); }
+.theme-toggle:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+:root[data-theme="dark"] .navbar { background: rgba(10, 10, 10, 0.8); }
+:root[data-theme="dark"] .navbar.scrolled { background: rgba(10, 10, 10, 0.96); border-bottom-color: var(--border-color); }
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .dash-tab-btn.active { color: var(--text-inverse); }
+:root[data-theme="dark"] .btn-primary:hover { background: #d4d4d4; border-color: #d4d4d4; }
+@media (max-width: 640px) {
+  .navbar .nav-container { gap: 0.5rem; }
+  .nav-actions { gap: 0.5rem; }
+  .theme-toggle { padding: 0.5rem; font-size: 0.7rem; }
+}
+
+:root[data-theme="dark"] .brand-logo-icon,
+:root[data-theme="dark"] .brand-tag-link:hover,
+:root[data-theme="dark"] .feature-card:hover .card-icon { color: var(--text-inverse); }
+
+/* Icon-only theme control. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+
+
+/* GitAtlas-inspired header: spacious navigation and compact circular control. */
+.navbar { height: 73px; }
+.navbar .nav-container { max-width: 1280px; gap: 1.5rem; }
+.navbar .brand-logo { font-size: 1.125rem; font-weight: 600; }
+.navbar .nav-links { gap: 2rem; }
+.navbar .nav-links .nav-link { font-size: 0.875rem; }
+.navbar .nav-links .nav-link.active::after { display: none; }
+.navbar .nav-actions { gap: 0.75rem; }
+.navbar .nav-actions > .btn-primary {
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.navbar .theme-toggle {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--bg-secondary);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+.navbar .theme-toggle:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+
+
+:root[data-theme="dark"] .navbar { border-bottom-color: rgba(255,255,255,0.06); }
+:root[data-theme="dark"] .navbar .theme-toggle { border-color: rgba(255,255,255,0.06); }
+@media (max-width: 1100px) { .navbar .nav-links { gap: 1rem; } }
+@media (max-width: 960px) {
+  .navbar .nav-links { display: none; }
+  .navbar .mobile-menu-btn { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  .navbar .nav-container { gap: 0.5rem; }
+  .navbar .brand-wrapper { gap: 0.4rem; }
+  .navbar .brand-tag { font-size: 0.6rem; padding: 0.12rem 0.35rem; }
+}
+
+/* Phosphor outline icons match the GitAtlas toggle: current theme is shown. */
+.navbar .theme-icon { width: 14px; height: 14px; flex-shrink: 0; }
+.theme-icon-moon { display: none; }
+.theme-icon-sun { display: block; }
+:root[data-theme="dark"] .theme-icon-moon { display: block; }
+:root[data-theme="dark"] .theme-icon-sun { display: none; }
+
+/* Move2Move-style page motion and shared active navigation highlight. */
+@view-transition { navigation: auto; }
+html { scrollbar-gutter: stable; }
+.navbar { view-transition-name: site-header; }
+main { view-transition-name: page-content; }
+.navbar .nav-links .nav-link {
+  height: auto;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  isolation: isolate;
+}
+.navbar .nav-links { gap: 0.4rem; }
+.navbar .nav-links .nav-link.active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--bg-tertiary);
+  view-transition-name: active-navigation;
+}
+::view-transition-group(root),
+::view-transition-group(site-header) { animation-duration: 300ms; }
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(site-header),
+::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root),
+::view-transition-old(site-header) { opacity: 0; }
+::view-transition-group(page-content) { animation: none; }
+::view-transition-old(page-content) {
+  animation: page-leave 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+::view-transition-new(page-content) {
+  animation: page-enter 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+::view-transition-group(active-navigation) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+::view-transition-old(active-navigation) { animation: none; opacity: 0; }
+::view-transition-new(active-navigation) { animation: none; }
+@keyframes page-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Repository shortcut, immediately before the theme control. */
+.navbar .github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.navbar .github-link:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+.navbar .github-link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+:root[data-theme="dark"] .navbar .github-link { border-color: rgba(255,255,255,0.06); }
+
+/* Current documentation section, in both color themes. */
+.docs-nav-item a.active {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  box-shadow: inset 2px 0 0 var(--accent-blue);
+  font-weight: 600;
+}
+.docs-nav-item a { transition: color var(--transition-fast), background-color var(--transition-fast); }
+.docs-content [id] { scroll-margin-top: 105px; }
+
+/* Restrained gold highlights; success/error and terminal colors retain meaning. */
+::selection { background: var(--accent-gold-border); color: var(--text-primary); }
+.section-tag { color: var(--accent-gold); }
+.navbar .nav-links .nav-link.active { color: var(--accent-gold); }
+.navbar .nav-links .nav-link.active::before { background: var(--accent-gold-soft); box-shadow: inset 0 0 0 1px var(--accent-gold-border); }
+.docs-nav-item a.active { color: var(--accent-gold); background: var(--accent-gold-soft); }
+.scroll-progress-bar { background: var(--accent-gold); }
+.format-chip.recommended,
+.detected-platform-pill {
+  color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold-border);
+}
+.navbar .theme-toggle:hover,
+.navbar .github-link:hover { color: var(--accent-gold); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* Desktop distribution: clear hierarchy and theme-aware package list. */
+.desktop-section { padding-top: 1.5rem; padding-bottom: 3.5rem; }
+.desktop-showcase {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem); padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+}
+.desktop-intro { align-self: center; min-width: 0; }
+.desktop-release { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font: 500 0.7rem var(--font-mono); color: var(--text-primary); margin-bottom: 1.5rem; }
+.desktop-release > span:last-child { color: var(--text-muted); padding-left: 0.5rem; border-left: 1px solid var(--border-color); }
+.desktop-release-dot { width: 6px; height: 6px; background: var(--accent-gold); border-radius: 50%; }
+.desktop-intro h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); line-height: 1.15; letter-spacing: -0.04em; margin-bottom: 1rem; }
+.desktop-intro > p { color: var(--text-secondary); font-size: 0.925rem; line-height: 1.75; max-width: 48ch; }
+.desktop-highlights { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0; margin: 1.25rem 0 1.75rem; color: var(--text-secondary); font-size: 0.7rem; }
+.desktop-highlights li::before { content: '✓'; color: var(--accent-gold); margin-right: 0.35rem; }
+.desktop-primary { background: #fbbf24; color: #17130a; gap: 1.5rem; border-color: #fbbf24; }
+.desktop-primary:hover { background: #fcd34d; color: #17130a; border-color: #fcd34d; }
+.desktop-intro > .desktop-download-note { font: 400 0.675rem var(--font-mono); color: var(--text-muted); margin-top: 0.65rem; }
+.desktop-more { display: flex; gap: 0.75rem; align-items: center; margin-top: 1.25rem; font-size: 0.775rem; }
+.desktop-more > span { color: var(--border-card-hover); }
+.desktop-more a { color: var(--text-secondary); }
+.desktop-more a:hover { color: var(--accent-gold); }
+.desktop-packages { min-width: 0; align-self: center; }
+.desktop-packages-heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+.desktop-packages-heading h3 { font-size: 0.875rem; font-weight: 600; }
+.desktop-packages-heading > span { font: 400 0.65rem var(--font-mono); color: var(--text-muted); }
+.desktop-packages ul { list-style: none; margin: 0; padding: 0; }
+.desktop-packages li { border-bottom: 1px solid var(--border-subtle); }
+.desktop-packages li a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.8rem 0.25rem; border-radius: 4px; }
+.desktop-packages li a:hover { background: var(--accent-gold-soft); color: var(--accent-gold); }
+.desktop-package-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 500; }
+.desktop-package-format { color: var(--text-muted); font: 400 0.6rem var(--font-mono); }
+.desktop-package-size { white-space: nowrap; font: 400 0.65rem var(--font-mono); color: var(--text-muted); }
+.desktop-package-size > span { color: var(--accent-gold); margin-left: 0.35rem; }
+.desktop-checksums { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; color: var(--text-secondary); font-size: 0.7rem; }
+@media (max-width: 800px) { .desktop-showcase { grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .desktop-package-name { font-size: 0.7rem; } .desktop-package-size { font-size: 0.6rem; } }

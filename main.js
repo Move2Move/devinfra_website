@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDownloadsDetection();
   initTabs();
   initDocSearch();
+  initDocsScrollSpy();
   initMobileMenu();
   initScrollTransitions();
 });
@@ -334,7 +335,7 @@ function initWorkflowInspector() {
 /* --- UI Dashboard Interactive Showcase --- */
 const DASHBOARD_TABS_DATA = {
   overview: {
-    src: 'assets/dashboard/dashboard-overview.jpg',
+    src: 'assets/dashboard/dashboard-overview.webp',
     alt: 'System Overview Dashboard with Health Gauges and Services Portfolio',
     path: '/overview',
     title: 'System Overview & Telemetry Health Gauges',
@@ -342,7 +343,7 @@ const DASHBOARD_TABS_DATA = {
     badge: 'Real-Time Telemetry'
   },
   topology: {
-    src: 'assets/dashboard/topology-dag.png',
+    src: 'assets/dashboard/topology-dag.webp',
     alt: 'Infrastructure Topology Directed Acyclic Graph (DAG)',
     path: '/topology',
     title: 'Infrastructure Topology (Interactive DAG)',
@@ -350,7 +351,7 @@ const DASHBOARD_TABS_DATA = {
     badge: 'Topological DAG'
   },
   simulation: {
-    src: 'assets/dashboard/workload-simulation.jpg',
+    src: 'assets/dashboard/workload-simulation.webp',
     alt: 'Discrete-Event Workload and Cost Simulation',
     path: '/simulation',
     title: 'Workload & Cost Simulation (Discrete-Event Scheduler)',
@@ -358,7 +359,7 @@ const DASHBOARD_TABS_DATA = {
     badge: 'Discrete-Event Engine'
   },
   telemetry: {
-    src: 'assets/dashboard/metrics-telemetry.jpg',
+    src: 'assets/dashboard/metrics-telemetry.webp',
     alt: 'Performance & Traffic Telemetry Graphs',
     path: '/metrics',
     title: 'Performance & Traffic Telemetry',
@@ -366,7 +367,7 @@ const DASHBOARD_TABS_DATA = {
     badge: 'Normalized Metrics'
   },
   services: {
-    src: 'assets/dashboard/services-catalog.png',
+    src: 'assets/dashboard/services-catalog.webp',
     alt: 'Services Catalog & Cloud Primitives Mapping',
     path: '/services',
     title: 'Services Catalog & Cloud Primitives Mapping',
@@ -374,7 +375,7 @@ const DASHBOARD_TABS_DATA = {
     badge: 'Service Discovery'
   },
   audit: {
-    src: 'assets/dashboard/audit-history.png',
+    src: 'assets/dashboard/audit-history.webp',
     alt: 'Deployments & Audit History Ledger',
     path: '/audit',
     title: 'Deployments & Audit History',
@@ -436,11 +437,11 @@ function initDownloadsDetection() {
   const isLinux = (ua.includes('linux') || platform.includes('linux')) && !ua.includes('android');
 
   if (isMac) {
-    if (osLabel) osLabel.textContent = 'Detected: macOS (Universal M-Series & Intel)';
+    if (osLabel) osLabel.textContent = 'Detected: macOS (Intel / Apple Silicon via Rosetta 2)';
     if (title) title.textContent = 'DevInfra Desktop for macOS';
-    if (desc) desc.textContent = 'Native DevInfra.app universal application bundle for macOS Monterey, Ventura, Sonoma, and Sequoia.';
+    if (desc) desc.textContent = 'DevInfra.app Intel bundle for macOS Monterey, Ventura, Sonoma, and Sequoia. Apple Silicon requires Rosetta 2.';
     primaryBtn.href = 'https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-darwin-x64-0.1.3.zip';
-    if (primaryText) primaryText.textContent = 'Download Universal Bundle (.zip)';
+    if (primaryText) primaryText.textContent = 'Download Intel Bundle (.zip)';
     if (primarySize) primarySize.textContent = '(154.3 MB)';
     if (secondaryBtn) {
       secondaryBtn.href = 'https://github.com/Move2Move/devinfra_website/releases/download/v0.1.3/DevInfra-All-Platforms-v0.1.3.zip';
@@ -514,6 +515,59 @@ function initDocSearch() {
       }
     });
   });
+}
+
+/* --- Keep the documentation outline aligned with the reading position. --- */
+function initDocsScrollSpy() {
+  const sidebar = document.querySelector('.docs-sidebar');
+  if (!sidebar) return;
+
+  const items = Array.from(sidebar.querySelectorAll('a[href^="#"]'))
+    .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+    .filter(item => item.target)
+    .sort((a, b) => a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  if (!items.length) return;
+
+  let current = null;
+  let pending = false;
+  function update() {
+    pending = false;
+    const visible = items.filter(item => item.target.getClientRects().length);
+    const readingLine = (document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0) + 32;
+    let active = visible[0] || null;
+    for (const item of visible) {
+      if (item.target.getBoundingClientRect().top <= readingLine + 2) active = item;
+      else break;
+    }
+    if (active === current) return;
+    current = active;
+    items.forEach(({ link }) => {
+      const selected = link === active?.link;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+
+    // Scroll only the sidebar; scrollIntoView would also move the document.
+    if (active && sidebar.getClientRects().length) {
+      const bounds = sidebar.getBoundingClientRect();
+      const linkBounds = active.link.getBoundingClientRect();
+      if (linkBounds.top < bounds.top + 12) sidebar.scrollTop += linkBounds.top - bounds.top - 12;
+      else if (linkBounds.bottom > bounds.bottom - 12) sidebar.scrollTop += linkBounds.bottom - bounds.bottom + 12;
+    }
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  window.addEventListener('load', schedule);
+  document.getElementById('doc-search')?.addEventListener('input', schedule);
+  update();
 }
 
 /* --- Mobile Menu & Drawer --- */
